@@ -8,8 +8,8 @@ WATCH_CLEANUP errors, the same first-signal 130/143 policy, and empty stdout on
 interrupt. Its duration also cancels/drains active work. See WATCH.md for the
 separate commit and partial-output contract.
 
-The separate live [`history revalidate`](REVALIDATION.md), [`events`](EVENTS.md)
-and [`events-range`](EVENT-RANGES.md)
+The separate live [`history revalidate`](REVALIDATION.md), [`events`](EVENTS.md),
+[`events-range`](EVENT-RANGES.md) and [`proxy-path`](PROXY-PATH.md)
 reports use the same first-signal, abort/drain and final stdout boundary with no
 owned files. Their offline source/history behavior and distinct protocol budgets
 are documented on those pages; normal offline history commands remain unaffected.

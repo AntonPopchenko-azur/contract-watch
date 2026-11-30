@@ -33,7 +33,8 @@ Item 32 adds explicit single-block EIP-1967 event/storage cross-checks on 2026-1
 Item 33 adds bounded explicit EIP-1967 log recovery with a coverage journal on 2026-11-25.
 Item 34 adds explicit offline event-to-snapshot candidate correlation on 2026-11-28.
 Item 35 adds explicit offline evidence for the exact EIP-1167 runtime on 2026-11-28.
-Items 36–45 have not started.
+Item 36 adds bounded explicit proxy-address observations on 2026-11-30.
+Items 37–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -407,10 +408,32 @@ There is no worker-owned scheduler or automatic endless backlog.
   Completed 2026-11-28. Existing output/schema/live protocols remain unchanged;
   no target fetch, calls, writes, migration, recursion or item 36 behavior.
 
+- [x] **36 — Proxy-path traversal.** Add explicit read-only `proxy-path` with
+  required root, expected chain/genesis, block hash, endpoint and 1–16 visits.
+  Separate JSON v1 retains independent address contexts, code fingerprints/raw
+  slots, candidate sources, fixed beacon call provenance and every selected edge.
+  Follow only the exact EIP-1167 runtime or conservative EIP-1967 direct/beacon
+  evidence; empty, unsupported, noncanonical and ambiguous sources stop without
+  arbitrary selection. Preserve zero/self flags and detect root/interior cycles
+  before new node reads. Visit-limit output explicitly retains an unvisited
+  target and exits 1; checked policy stops exit 0, fatal reads discard all partial
+  output. Every state read uses the same canonical EIP-1898 hash; before/after
+  chain/genesis/header checks refuse changes without retries or fallback.
+  Enforce 7+5N requests (at most 87), 8 MiB response bodies, 128 KiB code per
+  visit, 128 KiB output and a monotonic deadline; reuse fixed 100000-gas/4-KiB/
+  5-second beacon and signal/drain limits. Explicitly distinguish independent
+  storage-address reads from DELEGATECALL execution context; no effective
+  implementation, complete proxy coverage or safety claim. Independent fixtures
+  and 260 new unit/loopback/CLI tests cover selection, all visit bounds, cycles,
+  protocol/identity races, byte/time budgets, failures, signals and compatibility.
+  All 2891 tests pass in npm test and npm run check; demo, changed-JS syntax,
+  diff checks and documentation links pass. Document interface/report/stops and
+  exact limits in PROXY-PATH.md. Completed 2026-11-30 after the authorized
+  2026-11-29 evening dispatch; existing commands/formats remain unchanged.
+  No files, scheduler, dependencies, tags, npm publication or item 37 behavior.
+
 ## Planned increments
 
-- [ ] **36 — Proxy-path traversal.** Follow a bounded number of observed targets
-  with cycle detection and consistent block selectors.
 - [ ] **37 — Provider capability check.** Diagnose required read support using
   fixed safe output, avoiding endpoint disclosure or silent feature fallback.
 - [ ] **38 — Optional second-provider comparison.** Compare observations at the

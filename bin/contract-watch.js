@@ -17,6 +17,7 @@ import { crossCheckEvents, eventCheckJson } from '../src/event-check.js';
 import { readEventRange, eventRangeJson } from '../src/event-range.js';
 import { correlateHistory, correlationJson } from '../src/correlation.js';
 import { analyzeMinimalProxy, minimalProxyJson } from '../src/minimal-proxy.js';
+import { readProxyPath } from '../src/proxy-path.js';
 
 const HELP = `Contract Watch 0.1.0 — read-only EIP-1967 snapshots (Node.js 22+)
 
@@ -39,6 +40,7 @@ Usage:
   contract-watch events-range --address ADDRESS --chain-id ID --genesis-hash HASH --from-block N --to-block N --to-hash HASH (--rpc URL | --rpc-env ENV) [--max-pages N] [--timeout-ms MS] [--deadline-ms MS]
   contract-watch inspect FILE
   contract-watch minimal-proxy FILE
+  contract-watch proxy-path --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH --max-visits N (--rpc URL | --rpc-env ENV) [--timeout-ms MS] [--deadline-ms MS]
   contract-watch diff [--json] [--exit-code] BEFORE.json AFTER.json
   contract-watch migrate SOURCE.json --to-version 3 --out NEW.json
   contract-watch migrate SOURCE.json --to-version 4 --out NEW.json
@@ -98,6 +100,13 @@ Minimal proxy evidence (separate offline JSON v1):
   minimal-proxy FILE  Match saved target code to the exact 45-byte EIP-1167 runtime
 Empty code, matched and no-supported-match are distinct; unknown variants stay unknown.
 Extract bytes 10-29 without target fetch or traversal. See docs/MINIMAL-PROXY.md.
+
+Proxy path (separate live JSON v1):
+  Explicit root, chain/genesis, block hash, endpoint and --max-visits 1-16 required.
+Independent code/storage address observations, not a DELEGATECALL execution path.
+One hash throughout; no retries/fallback. Ambiguity, zero/self/cycles stop the walk.
+Visit-limit reports are incomplete and exit 1; other checked stops exit 0.
+Read failures: empty stdout, safe stderr, exit 1. See docs/PROXY-PATH.md.
 
 Snapshot options:
   --rpc URL           Explicit HTTP(S) endpoint (or CONTRACT_WATCH_RPC_URL)
@@ -322,6 +331,18 @@ async function main(args) {
   }
   if (args.length === 1 && args[0] === '--version') {
     process.stdout.write('0.1.0\n'); return;
+  }
+  if (args[0] === 'proxy-path') {
+    const options = {}, keys = { '--address': 'address', '--chain-id': 'chainId', '--genesis-hash': 'genesisHash',
+      '--block-hash': 'blockHash', '--max-visits': 'maxVisits', '--rpc': 'rpc', '--rpc-env': 'rpcEnv',
+      '--timeout-ms': 'timeoutMs', '--deadline-ms': 'deadlineMs' };
+    for (let index = 1; index < args.length; index += 2) {
+      const key = Object.hasOwn(keys, args[index]) ? keys[args[index]] : undefined, value = args[index + 1];
+      if (!key || Object.hasOwn(options, key) || !value || value.startsWith('-')) fail('USAGE');
+      options[key] = value;
+    }
+    await runLive(operation => readProxyPath(options, process.env, operation));
+    return;
   }
   if (args[0] === 'events' || args[0] === 'events-range') {
     const range = args[0] === 'events-range';

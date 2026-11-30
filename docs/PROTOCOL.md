@@ -1,5 +1,11 @@
 # Protocol and snapshot formats
 
+The separate live [`proxy-path` command](PROXY-PATH.md), added 2026-11-30,
+walks at most 1–16 independently observed addresses at one explicit block hash.
+Its JSON v1, conservative selection, cycle/limit stops, exact RPC/body/code/output
+budgets and address-context limits are defined there. It preserves every existing
+snapshot/report protocol below and does not model a DELEGATECALL execution path.
+
 The separate offline [`minimal-proxy FILE`](MINIMAL-PROXY.md) command, added
 2026-11-28, examines saved target code for one exact EIP-1167 deployed-runtime
 shape and emits evidence JSON v1. It leaves the snapshot and existing report

@@ -91,6 +91,36 @@ discovery, migration or file writes occur; prior inspect/diff output is unchange
 See the [matching, provenance and file contract](docs/MINIMAL-PROXY.md) and
 [independent fixtures](test/fixtures/minimal-proxy/README.md).
 
+## Follow observed proxy addresses
+
+For a separate finite walk of observed proxy addresses, use `proxy-path`:
+
+```sh
+node bin/contract-watch.js proxy-path --address "$ROOT_ADDRESS" --chain-id "$CHAIN_ID" \
+  --genesis-hash "$GENESIS_HASH" --block-hash "$BLOCK_HASH" --max-visits 8 --rpc-env MY_RPC
+```
+
+Supply your explicit root, expected chain/genesis, one nonzero block hash and one
+endpoint (`--rpc URL` is the alternative). The required visit limit is **1–16**,
+including the root. The separate JSON v1 report follows exact EIP-1167 runtime
+targets or conservative EIP-1967 direct/beacon evidence at the same hash, retaining
+raw slots, code fingerprints and source provenance. Conflicting sources stop
+selection even when addresses agree. Zero/self/cycles stop before another read;
+unsupported forms remain unknown. There is no retry or block/endpoint fallback.
+
+Every node reads storage at **its own address**. This does not simulate
+DELEGATECALL with the original proxy's storage or establish an effective
+implementation, execution path, safety or exhaustive proxy coverage.
+Checked policy stops exit 0; a visit-limit report is explicitly incomplete and
+exits 1. RPC/identity/budget errors have empty stdout and safe stderr, including
+errors after earlier nodes. SIGINT/SIGTERM cancel and drain with exits 130/143.
+
+Maximums are `7 + 5×N` requests (87), 8 MiB aggregate response bodies, 128 KiB code
+per visit and 128 KiB output. The fixed beacon call retains 100000 gas, 4 KiB and
+at most 5 seconds. Defaults: 10000 ms per request and 30000 ms monotonic deadline.
+No files are read or written. See the [selection, address-context, report and
+budget contract](docs/PROXY-PATH.md) and [independent fixtures](test/fixtures/proxy-path/README.md).
+
 ## Capture a snapshot
 
 Supply the exact target address, expected chain ID, and your chosen HTTP(S) RPC.
