@@ -34,7 +34,8 @@ Item 33 adds bounded explicit EIP-1967 log recovery with a coverage journal on 2
 Item 34 adds explicit offline event-to-snapshot candidate correlation on 2026-11-28.
 Item 35 adds explicit offline evidence for the exact EIP-1167 runtime on 2026-11-28.
 Item 36 adds bounded explicit proxy-address observations on 2026-11-30.
-Items 37–45 have not started.
+Item 37 adds explicit scoped provider-read diagnostics on 2026-12-01.
+Items 38–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -432,10 +433,32 @@ There is no worker-owned scheduler or automatic endless backlog.
   2026-11-29 evening dispatch; existing commands/formats remain unchanged.
   No files, scheduler, dependencies, tags, npm publication or item 37 behavior.
 
+- [x] **37 — Provider capability check.** Add explicit `provider-check` with
+  one selected endpoint, target, expected chain/genesis and nonzero block hash.
+  Separate JSON v1 uses a fixed pinned-state-v1 profile: before/after identity
+  and canonical headers, code and three EIP-1967 slots at the same EIP-1898 hash.
+  Preserve exact uint256 values, empty code/zero words as valid data, safe fixed
+  failure categories, dependent not-tested states and invalidation of earlier
+  passes after identity contradictions. Only validated -32601 is scoped method
+  absence; pruning/revert/invalid params and HTTP/transport failures do not prove
+  unsupported EIP-1898. Classifications are opt-in; legacy RPC errors and every
+  existing command/format remain unchanged. Continue only independent state
+  probes after well-formed generic RPC rejection; critical failures stop, and
+  skipped storage probes after method-not-found are never fabricated results.
+  Bound work to 11 sequential requests without retries, 1 MiB bodies/16 KiB
+  headers, 4 MiB aggregate, 128 KiB code, 32 KiB output and at most 60 seconds
+  monotonic deadline. Deadline and first SIGINT/SIGTERM drain with empty stdout;
+  diagnostic failed reports exit 1 and success applies only to this invocation.
+  Independent fixtures and 218 new unit/loopback/CLI tests cover protocol/input/
+  identity faults, caps, safe classification, skips, signals, resource closure,
+  file/env independence and compatibility. All 3109 tests pass in npm test and
+  npm run check; demo, changed-JS syntax, diff checks and documentation links pass.
+  Document practical use before schema/probes/budgets in PROVIDER-CHECK.md.
+  Completed 2026-12-01. No general archive/logs/beacon/future-support claim,
+  implicit capture, fallback, cache, files, transactions or item 38 behavior.
+
 ## Planned increments
 
-- [ ] **37 — Provider capability check.** Diagnose required read support using
-  fixed safe output, avoiding endpoint disclosure or silent feature fallback.
 - [ ] **38 — Optional second-provider comparison.** Compare observations at the
   same chain/block hash and label disagreement without choosing a truth source.
 - [ ] **39 — Local comparison rules.** Configure which observed fields matter

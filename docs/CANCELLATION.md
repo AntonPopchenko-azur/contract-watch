@@ -9,7 +9,8 @@ interrupt. Its duration also cancels/drains active work. See WATCH.md for the
 separate commit and partial-output contract.
 
 The separate live [`history revalidate`](REVALIDATION.md), [`events`](EVENTS.md),
-[`events-range`](EVENT-RANGES.md) and [`proxy-path`](PROXY-PATH.md)
+[`events-range`](EVENT-RANGES.md), [`proxy-path`](PROXY-PATH.md) and
+[`provider-check`](PROVIDER-CHECK.md)
 reports use the same first-signal, abort/drain and final stdout boundary with no
 owned files. Their offline source/history behavior and distinct protocol budgets
 are documented on those pages; normal offline history commands remain unaffected.

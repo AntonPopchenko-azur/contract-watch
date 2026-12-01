@@ -1,0 +1,73 @@
+[
+  {
+    "name": "method-not-found",
+    "error": {
+      "code": -32601,
+      "message": "PRIVATE"
+    },
+    "code": "DIAG_METHOD_NOT_FOUND",
+    "outcome": "method-not-found",
+    "continueState": true
+  },
+  {
+    "name": "missing-resource",
+    "error": {
+      "code": -32001,
+      "message": "PRIVATE"
+    },
+    "code": "DIAG_RESOURCE_NOT_FOUND",
+    "outcome": "data-unavailable",
+    "continueState": true
+  },
+  {
+    "name": "invalid-params",
+    "error": {
+      "code": -32602,
+      "message": "PRIVATE"
+    },
+    "code": "DIAG_INVALID_PARAMS",
+    "outcome": "request-rejected",
+    "continueState": true
+  },
+  {
+    "name": "revert",
+    "error": {
+      "code": 3,
+      "message": "PRIVATE execution reverted",
+      "data": "PRIVATE"
+    },
+    "code": "DIAG_REJECTED",
+    "outcome": "request-rejected",
+    "continueState": true
+  },
+  {
+    "name": "pruned-state",
+    "error": {
+      "code": -32000,
+      "message": "PRIVATE missing trie node; pruned state"
+    },
+    "code": "DIAG_REJECTED",
+    "outcome": "request-rejected",
+    "continueState": true
+  },
+  {
+    "name": "misleading-text",
+    "error": {
+      "code": -32000,
+      "message": "PRIVATE method not found -32601 unsupported EIP-1898"
+    },
+    "code": "DIAG_REJECTED",
+    "outcome": "request-rejected",
+    "continueState": true
+  },
+  {
+    "name": "internal-error",
+    "error": {
+      "code": -32603,
+      "message": "PRIVATE"
+    },
+    "code": "DIAG_SERVER",
+    "outcome": "server-failure",
+    "continueState": false
+  }
+]

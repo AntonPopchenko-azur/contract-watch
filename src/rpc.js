@@ -7,13 +7,14 @@ import { createCapturePolicy } from './capture-policy.js';
 import { EVENTS, MAX_EVENT_RESPONSE_BYTES } from './event-logs.js';
 import { parseStrictJson } from './strict-json.js';
 import { rangeBounds } from './event-range-policy.js';
+import { diagnosticHttp, diagnosticRemote } from './rpc-diagnostics.js';
 
 export const MAX_RESPONSE_BYTES = 1024 * 1024;
 const READ_METHODS = new Set([
   'eth_chainId', 'eth_getBlockByNumber', 'eth_getBlockByHash', 'eth_getCode', 'eth_getStorageAt'
 ]);
 
-export function createRpc(endpoint, timeoutMs = 10000, policy = createCapturePolicy(), { strictJson = false, budget } = {}) {
+export function createRpc(endpoint, timeoutMs = 10000, policy = createCapturePolicy(), { strictJson = false, budget, diagnosticErrors = false } = {}) {
   const url = rpcUrl(endpoint);
   timeout(String(timeoutMs));
   let nextId = 0;
@@ -75,8 +76,9 @@ export function createRpc(endpoint, timeoutMs = 10000, policy = createCapturePol
           }
         }, response => {
           if (response.statusCode !== 200) {
-            stop('RPC_HTTP', response.statusCode === 429 ? policy.rateLimit(response.rawHeaders)
-              : [502, 503, 504].includes(response.statusCode)); response.destroy(); return;
+            stop(diagnosticErrors ? diagnosticHttp(response.statusCode) : 'RPC_HTTP', diagnosticErrors ? false
+              : response.statusCode === 429 ? policy.rateLimit(response.rawHeaders)
+                : [502, 503, 504].includes(response.statusCode)); response.destroy(); return;
           }
           const encoding = response.headers['content-encoding'];
           if (encoding && encoding !== 'identity') { stop('RPC_ENCODING'); response.destroy(); return; }
@@ -99,14 +101,16 @@ export function createRpc(endpoint, timeoutMs = 10000, policy = createCapturePol
             if (settled) return;
             try {
               const bytes = Buffer.concat(chunks);
-              const body = strictJson || method === 'eth_getLogs'
+              const body = strictJson || diagnosticErrors || method === 'eth_getLogs'
                 ? parseStrictJson(bytes, 'RPC_ENVELOPE') : JSON.parse(bytes.toString('utf8'));
               if (!body || typeof body !== 'object' || Array.isArray(body) ||
                   body.jsonrpc !== '2.0' || body.id !== id ||
-                  Object.hasOwn(body, 'result') === Object.hasOwn(body, 'error')) {
+                  Object.hasOwn(body, 'result') === Object.hasOwn(body, 'error') ||
+                  (diagnosticErrors && Object.keys(body).some(key => !['jsonrpc', 'id', 'result', 'error'].includes(key)))) {
                 stop('RPC_ENVELOPE'); return;
               }
               if (Object.hasOwn(body, 'error')) {
+                if (diagnosticErrors) { stop(diagnosticRemote(body.error), false); return; }
                 if (rangeLimit) {
                   const e = body.error;
                   if (!e || typeof e !== 'object' || Array.isArray(e) || !Number.isSafeInteger(e.code) ||

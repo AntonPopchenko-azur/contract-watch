@@ -1,5 +1,11 @@
 # Protocol and snapshot formats
 
+The separate [`provider-check` command](PROVIDER-CHECK.md), added 2026-12-01,
+diagnoses one fixed eleven-read profile and emits JSON v1 with safe scoped
+classifications, dependency skips and identity invalidation. Only this command
+opts into classified HTTP/strict JSON-RPC errors. Existing commands never invoke
+it or change their legacy errors, retries, formats or block selection from it.
+
 The separate live [`proxy-path` command](PROXY-PATH.md), added 2026-11-30,
 walks at most 1–16 independently observed addresses at one explicit block hash.
 Its JSON v1, conservative selection, cycle/limit stops, exact RPC/body/code/output

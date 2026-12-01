@@ -18,6 +18,7 @@ import { readEventRange, eventRangeJson } from '../src/event-range.js';
 import { correlateHistory, correlationJson } from '../src/correlation.js';
 import { analyzeMinimalProxy, minimalProxyJson } from '../src/minimal-proxy.js';
 import { readProxyPath } from '../src/proxy-path.js';
+import { checkProvider } from '../src/provider-check.js';
 
 const HELP = `Contract Watch 0.1.0 — read-only EIP-1967 snapshots (Node.js 22+)
 
@@ -41,6 +42,7 @@ Usage:
   contract-watch inspect FILE
   contract-watch minimal-proxy FILE
   contract-watch proxy-path --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH --max-visits N (--rpc URL | --rpc-env ENV) [--timeout-ms MS] [--deadline-ms MS]
+  contract-watch provider-check --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH (--rpc URL | --rpc-env ENV) [--timeout-ms MS] [--deadline-ms MS]
   contract-watch diff [--json] [--exit-code] BEFORE.json AFTER.json
   contract-watch migrate SOURCE.json --to-version 3 --out NEW.json
   contract-watch migrate SOURCE.json --to-version 4 --out NEW.json
@@ -107,6 +109,13 @@ Independent code/storage address observations, not a DELEGATECALL execution path
 One hash throughout; no retries/fallback. Ambiguity, zero/self/cycles stop the walk.
 Visit-limit reports are incomplete and exit 1; other checked stops exit 0.
 Read failures: empty stdout, safe stderr, exit 1. See docs/PROXY-PATH.md.
+
+Provider check (separate live JSON v1, pinned-state-v1):
+  At most 11 sequential reads for one explicit target, chain/genesis and block hash.
+Checks headers/identity, hash-pinned code and three slots. No logs/beacon/archive claim.
+Passed means this invocation only; failures never enable fallback or change capture.
+JSON exits 0 only if all probes pass, otherwise 1; signals/deadline have empty stdout.
+Defaults: 5000 ms attempt, 30000 ms deadline. See docs/PROVIDER-CHECK.md.
 
 Snapshot options:
   --rpc URL           Explicit HTTP(S) endpoint (or CONTRACT_WATCH_RPC_URL)
@@ -331,6 +340,17 @@ async function main(args) {
   }
   if (args.length === 1 && args[0] === '--version') {
     process.stdout.write('0.1.0\n'); return;
+  }
+  if (args[0] === 'provider-check') {
+    const options = {}, keys = { '--address': 'address', '--chain-id': 'chainId', '--genesis-hash': 'genesisHash',
+      '--block-hash': 'blockHash', '--rpc': 'rpc', '--rpc-env': 'rpcEnv', '--timeout-ms': 'timeoutMs', '--deadline-ms': 'deadlineMs' };
+    for (let index = 1; index < args.length; index += 2) {
+      const key = Object.hasOwn(keys, args[index]) ? keys[args[index]] : undefined, value = args[index + 1];
+      if (!key || Object.hasOwn(options, key) || !value || value.startsWith('-')) fail('USAGE');
+      options[key] = value;
+    }
+    await runLive(operation => checkProvider(options, process.env, operation));
+    return;
   }
   if (args[0] === 'proxy-path') {
     const options = {}, keys = { '--address': 'address', '--chain-id': 'chainId', '--genesis-hash': 'genesisHash',

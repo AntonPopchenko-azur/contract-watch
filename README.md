@@ -121,6 +121,36 @@ at most 5 seconds. Defaults: 10000 ms per request and 30000 ms monotonic deadlin
 No files are read or written. See the [selection, address-context, report and
 budget contract](docs/PROXY-PATH.md) and [independent fixtures](test/fixtures/proxy-path/README.md).
 
+## Diagnose one provider's reads
+
+To diagnose the required reads at one target/hash before choosing a capture,
+run the separate explicit `provider-check`:
+
+```sh
+node bin/contract-watch.js provider-check --address "$TARGET" --chain-id "$CHAIN_ID" \
+  --genesis-hash "$GENESIS_HASH" --block-hash "$BLOCK_HASH" --rpc-env MY_RPC
+```
+
+Supply your target, expected chain/genesis, nonzero block hash and one endpoint
+(`--rpc URL` is the alternative). The fixed `pinned-state-v1` profile performs
+at most 11 sequential reads: identity/header checks before and after code and
+three EIP-1967 slots, all state reads using the same canonical hash selector.
+JSON v1 distinguishes valid observations, missing data, request rejection,
+well-formed method-not-found, validation/identity and HTTP/transport failures.
+Unread dependent probes remain `not-tested`; identity contradictions invalidate
+earlier passes. Empty code and zero slots are valid data, not unsupported methods.
+
+Exit 0 means every probe passed **in this invocation**; diagnostic failures emit
+JSON with exit 1. Invalid inputs, deadline and handled signals have empty stdout.
+Success does not prove honest EIP-1898 enforcement, archive coverage or future
+support. Logs, beacon calls, retries, tags and other targets/blocks are explicitly
+untested. Existing commands never invoke diagnosis or change behavior from it.
+
+Limits: 11 requests, 1 MiB bodies, 16 KiB headers, 4 MiB aggregate bodies, 128 KiB
+code and 32 KiB report. Defaults are 5000 ms per attempt and 30000 ms monotonic
+deadline, configurable up to 10000/60000 ms. No retries, fallback, files or cache.
+See the [practical result, probe and failure contract](docs/PROVIDER-CHECK.md).
+
 ## Capture a snapshot
 
 Supply the exact target address, expected chain ID, and your chosen HTTP(S) RPC.
