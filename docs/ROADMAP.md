@@ -35,7 +35,8 @@ Item 34 adds explicit offline event-to-snapshot candidate correlation on 2026-11
 Item 35 adds explicit offline evidence for the exact EIP-1167 runtime on 2026-11-28.
 Item 36 adds bounded explicit proxy-address observations on 2026-11-30.
 Item 37 adds explicit scoped provider-read diagnostics on 2026-12-01.
-Items 38–45 have not started.
+Item 38 adds explicit two-provider byte comparison with independent bindings on 2026-12-04.
+Items 39–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -457,10 +458,31 @@ There is no worker-owned scheduler or automatic endless backlog.
   Completed 2026-12-01. No general archive/logs/beacon/future-support claim,
   implicit capture, fallback, cache, files, transactions or item 38 behavior.
 
+- [x] **38 — Optional second-provider comparison.** Add explicit
+  `provider-compare` with two selected URLs/env references, one target, expected
+  chain/genesis and nonzero block hash. Independently verify each source before
+  and after its pinned code/three EIP-1967 reads, retaining ordered observations,
+  raw words, safe failures/skips and late binding invalidation. Compare exact
+  code bytes and complete raw slots only under verified matching bindings;
+  same-hash header/metadata contradictions prevent state comparison without
+  selecting a truth source. Separate JSON v1 distinguishes agreement (exit 0),
+  complete disagreement (2), and incomplete/unavailable/not-tested evidence (1).
+  Ordinary source failures permit the other source within one shared monotonic
+  deadline. Bound total/per-source requests to 22/11, bodies to 8/4 MiB, code to
+  256/128 KiB, concurrency to 1 and output to 64 KiB; no retries or fallback.
+  Global budget/deadline errors and first-signal cancellation drain with empty
+  stdout. Independent fixtures and 158 new tests cover all field outcomes,
+  contradictory identities/headers, strict transport/data, exact limits,
+  uint256, environment/redaction, cancellation, no file IO and compatibility.
+  All 3267 tests pass in npm test and npm run check; demo, changed-JS syntax,
+  diff and documentation link checks pass. Practical use, schema and precise
+  provider-relative/non-simultaneous limits are documented in PROVIDER-COMPARE.md.
+  Completed 2026-12-04. Provider-check v1 and existing formats remain compatible;
+  no independence, quorum, honesty, upgrade, finality or safety claim, files,
+  cache, discovery, arbitrary RPC, dependencies, scheduler or item 39 behavior.
+
 ## Planned increments
 
-- [ ] **38 — Optional second-provider comparison.** Compare observations at the
-  same chain/block hash and label disagreement without choosing a truth source.
 - [ ] **39 — Local comparison rules.** Configure which observed fields matter
   for a local report, without adding contract safety scores.
 - [ ] **40 — Local report exports.** Generate escaped Markdown/HTML reports from

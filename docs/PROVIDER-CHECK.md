@@ -22,6 +22,10 @@ all Contract Watch features or prove that the provider honestly honored the hash
 and canonicality selector. No capture starts automatically, and existing capture,
 watch, path and event commands never consult this diagnostic or a cached result.
 
+For two explicitly supplied endpoints, use the separate
+[provider comparison](PROVIDER-COMPARE.md). This command's profile and v1 output
+remain unchanged; a comparison is never started implicitly.
+
 ## Read the result
 
 Every diagnostic report is one JSON v1 document on stdout with empty stderr:

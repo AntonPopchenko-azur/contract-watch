@@ -1,0 +1,26 @@
+{
+  "address": "0x1111111111111111111111111111111111111111",
+  "chainId": "1",
+  "genesis": {"number":"0x0","hash":"0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd","parentHash":"0x0000000000000000000000000000000000000000000000000000000000000000","timestamp":"0x0"},
+  "block": {"number":"0x64","hash":"0xabababababababababababababababababababababababababababababababab","parentHash":"0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef","timestamp":"0x1234"},
+  "positions": {
+    "implementation":"0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+    "admin":"0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+    "beacon":"0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50"
+  },
+  "first": {"code":"0x60006000","slots":{
+    "implementation":"0x0000000000000000000000002222222222222222222222222222222222222222",
+    "admin":"0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon":"0x0000000000000000000000003333333333333333333333333333333333333333"}},
+  "second": {"code":"0x60006001","slots":{
+    "implementation":"0x0000000000000000000000004444444444444444444444444444444444444444",
+    "admin":"0x0000000000000000000000005555555555555555555555555555555555555555",
+    "beacon":"0x0100000000000000000000003333333333333333333333333333333333333333"}},
+  "expected": {
+    "fields":["code","implementation","admin","beacon"],
+    "statuses":["disagreement","disagreement","disagreement","disagreement"],
+    "probeIds":["chain-before","genesis-before","block-by-hash","canonical-before","code","storage-implementation","storage-admin","storage-beacon","canonical-after","genesis-after","chain-after"],
+    "methods":["eth_chainId","eth_getBlockByNumber","eth_getBlockByHash","eth_getBlockByNumber","eth_getCode","eth_getStorageAt","eth_getStorageAt","eth_getStorageAt","eth_getBlockByNumber","eth_getBlockByNumber","eth_chainId"],
+    "firstCodeSha256":"8610831f75a6b7da7c428c7c490db797438e90a401d6fa31ffa5fe8ac1470f84"
+  }
+}

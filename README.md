@@ -151,6 +151,38 @@ code and 32 KiB report. Defaults are 5000 ms per attempt and 30000 ms monotonic
 deadline, configurable up to 10000/60000 ms. No retries, fallback, files or cache.
 See the [practical result, probe and failure contract](docs/PROVIDER-CHECK.md).
 
+## Compare two providers at one hash
+
+For a separate, explicit comparison of target code and the three raw EIP-1967
+words, supply two endpoints and one target/expected chain/genesis/block hash:
+
+```sh
+node bin/contract-watch.js provider-compare --address "$TARGET" --chain-id "$CHAIN_ID" \
+  --genesis-hash "$GENESIS_HASH" --block-hash "$BLOCK_HASH" \
+  --rpc-first-env FIRST_RPC --rpc-second-env SECOND_RPC
+```
+
+`--rpc-first URL` and `--rpc-second URL` are the respective alternatives.
+Each source independently runs the 11-request pinned-state profile. The separate
+JSON v1 report preserves both observations, per-field agreement/disagreement or
+unavailable/not-tested states, and identity/header contradictions. Exact code
+bytes and complete raw words determine equality. Same hash with conflicting
+checked header metadata prevents state comparison. Failed/skipped/invalidated
+observations never become empty data or agreement.
+
+Exit **0** means all four fields agree; **2** means all are comparable and at
+least one differs; **1** means incomplete comparison. Invalid inputs, whole
+budget/deadline errors and signals have empty stdout. Ordinary source failure
+still permits the other source within shared budgets. Neither source is selected
+as truth: reads are sequential and non-simultaneous, URLs do not establish
+independence, and agreement proves no upgrade, finality, honest enforcement or safety.
+
+Limits: 22 requests total (11/source), concurrency 1, 8 MiB bodies total
+(4 MiB/source), 1 MiB/16 KiB per response/headers, 128 KiB code/source and 64 KiB
+output. Defaults: 5000 ms per attempt and one shared 30000 ms monotonic deadline,
+configurable up to 10000/60000 ms. No retries, files, cache, discovery or fallback.
+See the [comparison, provenance, exits and budget contract](docs/PROVIDER-COMPARE.md).
+
 ## Capture a snapshot
 
 Supply the exact target address, expected chain ID, and your chosen HTTP(S) RPC.
