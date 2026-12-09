@@ -1,5 +1,11 @@
 # Protocol and snapshot formats
 
+Explicit offline [`diff --rules FILE`](COMPARISON-RULES.md), added 2026-12-09,
+wraps the complete factual diff in a separate rules-report v1 and marks locally
+selected significance. All fields/notices remain visible; unavailable selected
+data and same-hash contradictions make significance incomplete. Without the
+option, the existing diff schemas, text and exit behavior below are unchanged.
+
 The separate [`provider-compare` command](PROVIDER-COMPARE.md), added 2026-12-04,
 compares two explicit sources at one expected chain/genesis/block hash with
 independent profile checks and one shared finite budget. Its JSON v1 preserves

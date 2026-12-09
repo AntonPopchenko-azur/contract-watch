@@ -1,0 +1,19 @@
+{
+  "fieldOrder": ["target-code","implementation-slot","admin-slot","beacon-slot","implementation-address","implementation-code"],
+  "statuses": ["changed","unchanged","changed","unchanged","changed","changed"],
+  "changedFields": ["target-code","admin-slot","implementation-address","implementation-code"],
+  "factualChanges": ["code","admin"],
+  "implementationChanges": ["address","code"],
+  "notices": [],
+  "selectedOnlyBeacon": {"status":"unchanged","changed":false,"changedFields":[],"unavailableFields":[],"blockedBy":[]},
+  "textLines": [
+    "Contract Watch local rules | chain 9007199254740993 | 0x1111111111111111111111111111111111111111",
+    "Source: synthetic (demonstration only) | snapshot v2",
+    "Selected fields (rules v1): beacon-slot",
+    "Significance: unchanged",
+    "All observed changes (including excluded): yes",
+    "target-code [excluded]: changed",
+    "beacon-slot [selected]: unchanged",
+    "implementation-address [excluded]: changed"
+  ]
+}

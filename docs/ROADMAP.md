@@ -36,7 +36,8 @@ Item 35 adds explicit offline evidence for the exact EIP-1167 runtime on 2026-11
 Item 36 adds bounded explicit proxy-address observations on 2026-11-30.
 Item 37 adds explicit scoped provider-read diagnostics on 2026-12-01.
 Item 38 adds explicit two-provider byte comparison with independent bindings on 2026-12-04.
-Items 39–45 have not started.
+Item 39 adds explicit offline field-significance rules with complete factual evidence on 2026-12-09.
+Items 40–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -481,10 +482,33 @@ There is no worker-owned scheduler or automatic endless backlog.
   no independence, quorum, honesty, upgrade, finality or safety claim, files,
   cache, discovery, arbitrary RPC, dependencies, scheduler or item 39 behavior.
 
+- [x] **39 — Local comparison rules.** Add explicit offline `diff --rules FILE`
+  with a closed rules v1 schema selecting 1–6 unique fields in canonical order:
+  target code, three complete raw EIP-1967 words, separate implementation address
+  and code. Preserve full snapshot validation and version/identity/order/genesis
+  restrictions, exact code/word comparison and uint256 precision. Separate text
+  and JSON rules-report v1 retain the complete factual diff, every selected and
+  excluded field, notices and implementation provenance. Selected unavailable
+  observations and same-hash contradictions make significance incomplete (exit 1
+  with report), never unchanged or empty; complete selected changes exit 2 only
+  with --exit-code. Fatal validation/read/output errors have empty stdout.
+  Strict UTF-8/JSON, duplicate/depth checks and stable bounded regular-file reads
+  cover all three inputs; rules are capped at 4 KiB, snapshots at 512/768 KiB,
+  code at 128 KiB per blob and text/JSON output at 32 KiB. Preserve source bytes,
+  mtime and permissions; document sequential-read, concurrency and filesystem
+  limits honestly. Independent fixtures and 168 new tests cover selection,
+  all versions, availability/provenance, raw anomalies, large numbers, forks,
+  contradictions, parser/size boundaries, file races/IO, no network/env/writes,
+  safe errors and legacy compatibility. All 3435 tests pass in npm test and
+  npm run check; demo, changed-JS syntax, diff and documentation links pass.
+  Document practical use/schema/exits/limits in COMPARISON-RULES.md with a
+  secret-free example. Completed 2026-12-09. Without --rules, existing diff
+  formats and exits remain unchanged. No safety scores, expressions, discovery,
+  capture, migration, history/watch/provider integration, dependencies, exports
+  or item 40 behavior.
+
 ## Planned increments
 
-- [ ] **39 — Local comparison rules.** Configure which observed fields matter
-  for a local report, without adding contract safety scores.
 - [ ] **40 — Local report exports.** Generate escaped Markdown/HTML reports from
   snapshots, testing hostile input and keeping reports usable offline.
 - [ ] **41 — Large-history performance.** Measure and bound memory/time for

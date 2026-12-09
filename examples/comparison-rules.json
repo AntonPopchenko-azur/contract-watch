@@ -1,0 +1,5 @@
+{
+  "kind": "contract-watch-comparison-rules",
+  "schemaVersion": 1,
+  "fields": ["target-code", "implementation-slot", "admin-slot", "beacon-slot"]
+}

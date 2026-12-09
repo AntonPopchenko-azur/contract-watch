@@ -183,6 +183,36 @@ output. Defaults: 5000 ms per attempt and one shared 30000 ms monotonic deadline
 configurable up to 10000/60000 ms. No retries, files, cache, discovery or fallback.
 See the [comparison, provenance, exits and budget contract](docs/PROVIDER-COMPARE.md).
 
+## Select locally significant diff fields
+
+Use an explicit offline rules file to choose which observed differences matter
+to a local report:
+
+```sh
+node bin/contract-watch.js diff examples/before.json examples/after.json \
+  --rules examples/comparison-rules.json --json --exit-code
+```
+
+The [secret-free example](examples/comparison-rules.json) selects target code and
+all three full raw EIP-1967 words. The closed rules v1 format also supports
+separately observed implementation address/code, using existing provenance and
+availability checks. Input order is normalized to one documented field order.
+No expressions, discovery, environment lookup, network access or file writes occur.
+
+Rules mode emits separate text or JSON `contract-watch-rules-diff` v1, retaining
+the complete factual diff, notices and all selected/excluded fields. A selected
+unavailable observation or same-hash inconsistency gives **incomplete**, exit 1
+with a report; it cannot become unchanged or empty data. Complete comparisons
+exit 0 by default; `--exit-code` returns 2 only for complete selected changes.
+Invalid inputs/identity/read/output errors have exit 1 and empty stdout. Without
+`--rules`, existing diff formats and exits stay unchanged.
+
+Rules are strictly read from one regular local file up to 4 KiB. Snapshots retain
+512/768 KiB bounds; both text and JSON reports are limited to 32 KiB. All inputs
+receive strict UTF-8/JSON, duplicate-key and bounded file-identity checks. Rules
+cannot relax snapshot validation, identity, version, genesis or ordering, and
+never produce safety scores. See the [format, examples, exits and file limits](docs/COMPARISON-RULES.md).
+
 ## Capture a snapshot
 
 Supply the exact target address, expected chain ID, and your chosen HTTP(S) RPC.

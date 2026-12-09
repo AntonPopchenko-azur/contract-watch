@@ -119,6 +119,8 @@ const messages = {
   FILE_WRITE: 'Cannot save snapshot. Check the destination directory and permissions.',
   FILE_EXISTS: 'Destination already exists; choose a new snapshot filename.',
   INCOMPARABLE: 'Snapshots must have the same chain ID, address, and source kind.',
+  RULES_INPUT: 'Comparison rules require a stable regular UTF-8 JSON file up to 4 KiB with a supported version and unique nonempty field selection.',
+  RULES_REPORT: 'Local comparison rules report exceeded the 32 KiB output limit.',
   DIFF_VERSION: 'Snapshots must use the same schema version; missing implementation observations cannot be inferred.',
   MIGRATION_VERSION: 'Migration target must be version 3 or 4; other targets and downgrades are unsupported.',
   MIGRATION_CURRENT: 'Snapshot already uses the requested version; no migration or output is needed.',

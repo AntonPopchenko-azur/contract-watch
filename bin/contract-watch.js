@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { capture, captureWithBeacon, captureWithImplementation, readSnapshot, saveSnapshot } from '../src/snapshot.js';
 import { snapshotReport, diffReport, diffDocument } from '../src/report.js';
+import { readRulesDiff, rulesDiffJson, rulesDiffText, rulesDiffExitCode } from '../src/comparison-rules.js';
 import { timeout, concurrency, retries, deadline, retryOptions } from '../src/validate.js';
 import { fail, publicError } from '../src/errors.js';
 import { historyOperation } from '../src/history.js';
@@ -45,7 +46,7 @@ Usage:
   contract-watch proxy-path --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH --max-visits N (--rpc URL | --rpc-env ENV) [--timeout-ms MS] [--deadline-ms MS]
   contract-watch provider-compare --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH (--rpc-first URL | --rpc-first-env ENV) (--rpc-second URL | --rpc-second-env ENV) [--timeout-ms MS] [--deadline-ms MS]
   contract-watch provider-check --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH (--rpc URL | --rpc-env ENV) [--timeout-ms MS] [--deadline-ms MS]
-  contract-watch diff [--json] [--exit-code] BEFORE.json AFTER.json
+  contract-watch diff [--json] [--exit-code] [--rules FILE] BEFORE.json AFTER.json
   contract-watch migrate SOURCE.json --to-version 3 --out NEW.json
   contract-watch migrate SOURCE.json --to-version 4 --out NEW.json
 
@@ -196,6 +197,9 @@ Config validates all 1-32 targets before reading the selected RPC environment va
 No config discovery, .env loading, interpolation or fallback endpoint.
 Address validation defaults to 20-byte hex syntax; EIP-55 checking is opt-in.
 Diff is offline. Default exit status: 0 success (including changes), 1 error.
+Explicit --rules FILE selects local significance and emits a separate rules report.
+Rules: incomplete exits 1 with a report; --exit-code gives 2 only for complete selected changes.
+All factual changes/notices and excluded fields remain visible; no safety scores.
 Diff requires matching snapshot versions; v2/v3/v4 compare available implementation observations.
 V4 diff requires two equal recorded genesis hashes; unknown/different identities fail.
 Skipped observations or changed provenance are shown without inferring code changes.
@@ -256,22 +260,26 @@ function captureFlags(options) {
 
 function parseDiff(args) {
   let json = false;
-  let exitCode = false;
+  let exitCode = false, rules;
   const files = [];
-  for (const value of args) {
+  for (let index = 0; index < args.length; index++) {
+    const value = args[index];
     if (value === '--json') {
       if (json) fail('USAGE');
       json = true;
     } else if (value === '--exit-code') {
       if (exitCode) fail('USAGE');
       exitCode = true;
+    } else if (value === '--rules') {
+      if (rules !== undefined || !args[index + 1] || args[index + 1].startsWith('-')) fail('USAGE');
+      rules = args[++index];
     } else {
       if (value.startsWith('--')) fail('USAGE');
       files.push(value);
     }
   }
   if (files.length !== 2) fail('USAGE');
-  return { json, exitCode, files };
+  return { json, exitCode, files, rules };
 }
 
 function parseMigration(args) {
@@ -474,7 +482,14 @@ async function main(args) {
     });
   }
   if (args[0] === 'diff') {
-    const { json, exitCode, files } = parseDiff(args.slice(1));
+    const { json, exitCode, files, rules } = parseDiff(args.slice(1));
+    if (rules !== undefined) {
+      const document = await readRulesDiff(files[0], files[1], rules);
+      const report = json ? rulesDiffJson(document) : rulesDiffText(document);
+      process.stdout.write(report);
+      process.exitCode = rulesDiffExitCode(document, exitCode);
+      return;
+    }
     const before = await readSnapshot(files[0]);
     const after = await readSnapshot(files[1]);
     const document = json || exitCode ? diffDocument(before, after) : null;
