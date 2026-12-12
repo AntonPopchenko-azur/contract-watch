@@ -1,0 +1,27 @@
+[
+  {"title":"Snapshot identity","rows":[
+    ["Source","synthetic (demonstration only)"],["Snapshot version","4"],["Captured at (saved)","2026-12-12T08:00:00.000Z"],
+    ["Chain ID (decimal)","9007199254740993"],["Target address","0x1111111111111111111111111111111111111111"],
+    ["Block number (decimal)","9007199254740993"],["Block number (hex)","0x20000000000001"],
+    ["Block hash","0xabababababababababababababababababababababababababababababababab"],
+    ["Genesis status","observed"],["Genesis hash","0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"],
+    ["Migration","not-recorded"]]},
+  {"title":"Target code","rows":[["State","nonempty-code"],["Decoded bytes","4"],["SHA-256","8610831f75a6b7da7c428c7c490db797438e90a401d6fa31ffa5fe8ac1470f84"]]},
+  {"title":"Implementation slot","rows":[
+    ["Position","0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"],
+    ["Raw word","0x0000000000000000000000000000000000000000000000000000000000000000"],
+    ["Interpretation","empty"],["Address interpretation","unavailable (empty slot)"]]},
+  {"title":"Admin slot","rows":[
+    ["Position","0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"],
+    ["Raw word","0x0000000000000000000000000000000000000000000000000000000000000000"],
+    ["Interpretation","empty"],["Address interpretation","unavailable (empty slot)"]]},
+  {"title":"Beacon slot","rows":[
+    ["Position","0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50"],
+    ["Raw word","0x000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
+    ["Interpretation","address"],["Address interpretation","0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]]},
+  {"title":"Separate implementation observation","rows":[
+    ["Status","no-code"],["Skip reason","not-applicable"],["Address","0x2222222222222222222222222222222222222222"],
+    ["Provenance","beacon"],["Beacon address","0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
+    ["Beacon implementation() raw","0x0000000000000000000000002222222222222222222222222222222222222222"],
+    ["Code state","empty-code"],["Decoded code bytes","0"],["Code SHA-256","e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"]]}
+]

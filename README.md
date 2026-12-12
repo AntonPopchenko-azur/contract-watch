@@ -63,6 +63,31 @@ parsing is performed. Snapshot/diff options
 such as `--rpc`, `--json` and `--exit-code` are rejected; for a filename starting
 with `-`, use a path such as `./-snapshot.json`.
 
+## Export a saved snapshot
+
+Export one strictly checked snapshot v1–v4 in an explicit offline format:
+
+```sh
+node bin/contract-watch.js export examples/before.json --format markdown
+node bin/contract-watch.js export examples/beacon-before-v2.json --format html
+```
+
+Both formats go to stdout only. Markdown uses literal code spans for data;
+standalone HTML uses escaped text and fixed local CSS, with no scripts, links,
+images or external resources. It remains readable locally without JavaScript.
+The report retains source/version, exact chain/block numbers and hash, target,
+genesis and migration, all raw slots and their interpretation, and separate
+code fingerprints/sizes with implementation provenance and availability.
+Synthetic data is labeled demonstration only; `rpc` is an unverified file label.
+
+Empty code and unavailable observations remain distinct. Success exits 0;
+invalid/read/size errors exit 1 with empty stdout and fixed safe stderr.
+Inputs retain 512/768 KiB file and 128 KiB/code bounds; each report is capped at
+32 KiB. Strict UTF-8/JSON, duplicate/depth and regular-file identity checks apply.
+There are no writes, RPC/env lookups, templates, automatic migration or safety
+claims. Existing commands/formats remain unchanged. See the
+[export interface, escaping, saving and delivery limits](docs/EXPORTS.md).
+
 ## Inspect exact minimal-proxy bytecode
 
 Analyze the target code in one saved snapshot v1–v4, entirely offline:

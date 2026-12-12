@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { capture, captureWithBeacon, captureWithImplementation, readSnapshot, saveSnapshot } from '../src/snapshot.js';
 import { snapshotReport, diffReport, diffDocument } from '../src/report.js';
+import { exportSnapshot } from '../src/snapshot-export.js';
 import { readRulesDiff, rulesDiffJson, rulesDiffText, rulesDiffExitCode } from '../src/comparison-rules.js';
 import { timeout, concurrency, retries, deadline, retryOptions } from '../src/validate.js';
 import { fail, publicError } from '../src/errors.js';
@@ -41,6 +42,7 @@ Usage:
   contract-watch history correlate --dir TARGET_DIR --events RANGE_REPORT.json
   contract-watch events --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH (--rpc URL | --rpc-env ENV) [--timeout-ms MS] [--deadline-ms MS]
   contract-watch events-range --address ADDRESS --chain-id ID --genesis-hash HASH --from-block N --to-block N --to-hash HASH (--rpc URL | --rpc-env ENV) [--max-pages N] [--timeout-ms MS] [--deadline-ms MS]
+  contract-watch export FILE --format markdown|html
   contract-watch inspect FILE
   contract-watch minimal-proxy FILE
   contract-watch proxy-path --address ADDRESS --chain-id ID --genesis-hash HASH --block-hash HASH --max-visits N (--rpc URL | --rpc-env ENV) [--timeout-ms MS] [--deadline-ms MS]
@@ -203,6 +205,8 @@ All factual changes/notices and excluded fields remain visible; no safety scores
 Diff requires matching snapshot versions; v2/v3/v4 compare available implementation observations.
 V4 diff requires two equal recorded genesis hashes; unknown/different identities fail.
 Skipped observations or changed provenance are shown without inferring code changes.
+Export is offline: one strict snapshot, explicit markdown/html, stdout only (32 KiB).
+Export preserves raw words, unavailable data and provenance; HTML has no scripts or external resources.
 Inspect is offline and accepts one snapshot v1, v2, v3 or v4 file, no options; exit 0/1.
 Migrate is offline: v1/v2 to v3 or v1/v2/v3 to v4; original retained as backup, no overwrite.
 V1 migration marks implementation not-recorded; v2 observations are preserved.
@@ -496,6 +500,22 @@ async function main(args) {
     const report = json ? JSON.stringify(document, null, 2) : diffReport(before, after);
     process.stdout.write(`${report}\n`);
     if (exitCode && document.changed) process.exitCode = 2;
+    return;
+  }
+  if (args[0] === 'export') {
+    let path, format;
+    for (let index = 1; index < args.length; index++) {
+      const value = args[index];
+      if (value === '--format') {
+        if (format !== undefined || !['markdown', 'html'].includes(args[index + 1])) fail('USAGE');
+        format = args[++index];
+      } else {
+        if (!value || value.startsWith('-') || path !== undefined) fail('USAGE');
+        path = value;
+      }
+    }
+    if (!path || !format) fail('USAGE');
+    process.stdout.write(await exportSnapshot(path, format));
     return;
   }
   if (args[0] === 'inspect') {

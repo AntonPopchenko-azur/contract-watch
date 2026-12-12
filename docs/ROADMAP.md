@@ -37,7 +37,8 @@ Item 36 adds bounded explicit proxy-address observations on 2026-11-30.
 Item 37 adds explicit scoped provider-read diagnostics on 2026-12-01.
 Item 38 adds explicit two-provider byte comparison with independent bindings on 2026-12-04.
 Item 39 adds explicit offline field-significance rules with complete factual evidence on 2026-12-09.
-Items 40–45 have not started.
+Item 40 adds passive offline Markdown/HTML exports of one saved snapshot on 2026-12-12.
+Items 41–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -507,10 +508,29 @@ There is no worker-owned scheduler or automatic endless backlog.
   capture, migration, history/watch/provider integration, dependencies, exports
   or item 40 behavior.
 
+- [x] **40 — Local report exports.** Add explicit offline
+  `export FILE --format markdown|html`, stdout only, for one strict snapshot v1–v4.
+  Both formats retain source labels, exact chain/block numbers and hash, target,
+  genesis/migration, full raw words and interpretations, and separate target and
+  implementation code sizes/SHA-256 with provenance and availability. Literal
+  Markdown code spans and escaped HTML text keep data passive; standalone HTML
+  has fixed hash-bound CSS, no resources/scripts/links, narrow-screen and print
+  styles, and remains readable without JS. Reuse bounded stable regular-file
+  readers and strict UTF-8/JSON/schema validation; preserve 512/768 KiB inputs,
+  128 KiB/code and source bytes/mtime/modes. Bound final UTF-8 output to 32 KiB
+  before stdout; safe fixed pre-output errors retain empty stdout. Document
+  interface, escaping, saving and filesystem/stdout limits in EXPORTS.md.
+  Independent fixtures and 139 new tests cover all versions, provenance/skips,
+  missing/empty/noncanonical state, uint256, hostile markup/control characters,
+  encoders, size/parser boundaries, file races/IO and offline compatibility.
+  All 3574 tests pass in npm test and npm run check; demo, CLI examples,
+  changed-JS syntax, diff and documentation links pass. Local Chrome checks at
+  1200/390 px pass with network and page JS disabled, no overflow or resources.
+  Completed 2026-12-12. Existing commands/schemas are preserved; no automatic
+  migration, environment lookup, templates, dependencies or item 41 behavior.
+
 ## Planned increments
 
-- [ ] **40 — Local report exports.** Generate escaped Markdown/HTML reports from
-  snapshots, testing hostile input and keeping reports usable offline.
 - [ ] **41 — Large-history performance.** Measure and bound memory/time for
   history analysis using generated fixtures and documented operating limits.
 - [ ] **42 — Protocol fuzz corpus.** Add deterministic malformed-data generation

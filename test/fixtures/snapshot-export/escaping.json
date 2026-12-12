@@ -1,0 +1,12 @@
+[
+  {"input":"<script>alert('x')</script>","html":"&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;","markdown":"` <script>alert('x')</script> `"},
+  {"input":"\" onmouseover=\"x\" & ' y","html":"&quot; onmouseover=&quot;x&quot; &amp; &#39; y","markdown":"` \" onmouseover=\"x\" & ' y `"},
+  {"input":"[click](javascript:alert(1)) ![x](https://invalid.example/x)","html":"[click](javascript:alert(1)) ![x](https://invalid.example/x)","markdown":"` [click](javascript:alert(1)) ![x](https://invalid.example/x) `"},
+  {"input":"<https://invalid.example> &lt;img src=x&gt; &#96;","html":"&lt;https://invalid.example&gt; &amp;lt;img src=x&amp;gt; &amp;#96;","markdown":"` <https://invalid.example> &lt;img src=x&gt; &#96; `"},
+  {"input":"a`b``c","html":"a`b``c","markdown":"``` a`b``c ```"},
+  {"input":"`","html":"`","markdown":"`` ` ``"},
+  {"input":"  spaced  ","html":"  spaced  ","markdown":"`   spaced   `"},
+  {"input":"   ","html":"   ","markdown":"`   `"},
+  {"input":"|a| *bold* _em_ #title \\ [x]: data:text/html,x","html":"|a| *bold* _em_ #title \\ [x]: data:text/html,x","markdown":"` |a| *bold* _em_ #title \\ [x]: data:text/html,x `"},
+  {"input":"</code></dd><img src=x onerror=x>","html":"&lt;/code&gt;&lt;/dd&gt;&lt;img src=x onerror=x&gt;","markdown":"` </code></dd><img src=x onerror=x> `"}
+]

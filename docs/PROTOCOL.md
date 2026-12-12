@@ -1,5 +1,10 @@
 # Protocol and snapshot formats
 
+Explicit offline [`export FILE --format markdown|html`](EXPORTS.md), added
+2026-12-12, renders one strict saved snapshot as a passive report on stdout.
+The separate presentation v1 retains raw words, code fingerprints, source and
+availability/provenance without changing the snapshot/diff protocols below.
+
 Explicit offline [`diff --rules FILE`](COMPARISON-RULES.md), added 2026-12-09,
 wraps the complete factual diff in a separate rules-report v1 and marks locally
 selected significance. All fields/notices remain visible; unavailable selected
