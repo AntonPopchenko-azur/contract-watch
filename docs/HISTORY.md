@@ -1,5 +1,9 @@
 # Explicit local history (versions 1 and 2)
 
+Added 2026-12-12, the development [performance harness](HISTORY-PERFORMANCE.md)
+measures bounded generated histories, separates setup from analysis and documents
+actual read/memory work. History commands, formats and limits are unchanged.
+
 Added 2026-11-28, the separate read-only [`history correlate`](CORRELATION.md)
 command links candidate events from one explicitly selected saved range report
 to matching-header RPC v4 observations with recorded genesis. It validates and
@@ -525,7 +529,8 @@ above **512 KiB**. Snapshot schemas and per-code 128 KiB bounds remain unchanged
 Index reads are capped at **4096 + 1 bytes**. Files are processed sequentially;
 only metadata for the bounded directory is retained, not all snapshot bytecode.
 One complete validation pass can read roughly 384 MiB in a maximally populated pending directory;
-there is no filesystem latency deadline or large-history optimization here.
+there is no filesystem latency deadline. See the [measured operating limits](HISTORY-PERFORMANCE.md)
+for coupled count/byte bounds and reproducible verify/timeline measurements.
 
 Use a local filesystem supporting hard links and trusted parent paths. Parent
 symlinks in explicitly supplied paths can be resolved by the OS (for example

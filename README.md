@@ -1058,6 +1058,24 @@ endpoints do not exclude changes between them. See the [timeline schema and
 ordering policy](docs/HISTORY.md#read-only-timeline) and [synthetic expected
 report](test/fixtures/timeline/expected.txt).
 
+## Measure history analysis offline
+
+Generate a bounded synthetic history in a new directory and measure verify/timeline
+in separate Node processes:
+
+```sh
+node bench/history-performance.mjs --scenario small-128 --out-dir /tmp/cw-perf-small-128 --runs 3
+```
+
+Eight fixed scenarios cover 1–128 entries, maximum code/file sizes, pending/staged
+files and retained ordinal gaps. Generation, analysis and preservation audit have
+separate measurements; JSON records real elapsed/CPU time, process peak RSS,
+sampled heap, read bytes and handle counts. Existing history limits remain intact.
+The harness creates at most 288 MiB per scenario and preserves fixtures for
+inspection. Use a new trusted path each time. See [commands, recorded measurements
+and operating limits](docs/HISTORY-PERFORMANCE.md); observed performance is not a
+portable time or memory guarantee.
+
 ## Preview a retained history copy
 
 Preview a deterministic selection from one explicit history directory:

@@ -1,0 +1,1723 @@
+{
+  "kind": "contract-watch-history-performance-baseline",
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "sourceRevision": "07d2c0eae2f69207ba014804451dc14e1e17bd38",
+  "productionAlgorithmChanged": false,
+  "runtime": {
+    "node": "v22.22.3",
+    "v8": "12.4.254.21-node.56",
+    "platform": "darwin",
+    "release": "27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M4 Max"
+  },
+  "runsPerAnalysis": 3,
+  "memorySampleIntervalMs": 10,
+  "cases": [
+    {
+      "scenario": "small-1",
+      "measuredAt": "2026-12-12T16:43:16.218Z",
+      "command": "node bench/history-performance.mjs --scenario small-1 --out-dir /tmp/contract-watch-41-final-small-1 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 4,
+          "count": 1,
+          "pending": 0,
+          "staged": 0,
+          "codeBytes": 32,
+          "padTo": 0,
+          "keepLast": null,
+          "unknownGenesis": false
+        },
+        "names": 3,
+        "bytes": 2142,
+        "snapshotBytes": 1093,
+        "indexBytes": 1049,
+        "stageBytes": 0,
+        "contentSha256": "9c281318702e3f5e8e54d0d6fa812c5416c04beb7cc26ba3abc55e9a71f3a13b"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 21.145833,
+              "cpuMs": {
+                "user": 3.202,
+                "system": 2.594
+              },
+              "peakRssBytes": 48824320,
+              "sampledMax": {
+                "rss": 48807936,
+                "heapTotal": 7749632,
+                "heapUsed": 5414128,
+                "external": 2970228,
+                "arrayBuffers": 818102
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 2.76725,
+              "cpuMs": {
+                "user": 2.159,
+                "system": 0.681
+              },
+              "peakRssBytes": 60309504,
+              "sampledMax": {
+                "rss": 60309504,
+                "heapTotal": 11419648,
+                "heapUsed": 8222256,
+                "external": 4567425,
+                "arrayBuffers": 910124
+              }
+            },
+            {
+              "elapsedMs": 2.740209,
+              "cpuMs": {
+                "user": 2.116,
+                "system": 0.692
+              },
+              "peakRssBytes": 60309504,
+              "sampledMax": {
+                "rss": 60309504,
+                "heapTotal": 11419648,
+                "heapUsed": 8223864,
+                "external": 4567425,
+                "arrayBuffers": 910124
+              }
+            },
+            {
+              "elapsedMs": 2.834875,
+              "cpuMs": {
+                "user": 2.223,
+                "system": 0.687
+              },
+              "peakRssBytes": 60538880,
+              "sampledMax": {
+                "rss": 60538880,
+                "heapTotal": 11419648,
+                "heapUsed": 8210392,
+                "external": 4567425,
+                "arrayBuffers": 910124
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 1,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 166,
+            "outputSha256": "77d3c44e7ba9538fa81df8a37da2abbe68cb53b7f0a9723b513961d8b33f23e4"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 5,
+            "directoryScans": 1,
+            "directoryNames": 3,
+            "snapshotReads": 1,
+            "indexReads": 2,
+            "stageReads": 0,
+            "readCalls": 6,
+            "readBytes": 2142,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 4.6275,
+              "cpuMs": {
+                "user": 3.746,
+                "system": 1.25
+              },
+              "peakRssBytes": 61276160,
+              "sampledMax": {
+                "rss": 61276160,
+                "heapTotal": 12468224,
+                "heapUsed": 7798704,
+                "external": 5323155,
+                "arrayBuffers": 1665854
+              }
+            },
+            {
+              "elapsedMs": 4.421958,
+              "cpuMs": {
+                "user": 3.601,
+                "system": 1.172
+              },
+              "peakRssBytes": 61308928,
+              "sampledMax": {
+                "rss": 61308928,
+                "heapTotal": 12206080,
+                "heapUsed": 7838824,
+                "external": 5324555,
+                "arrayBuffers": 1667254
+              }
+            },
+            {
+              "elapsedMs": 4.469,
+              "cpuMs": {
+                "user": 3.633,
+                "system": 1.174
+              },
+              "peakRssBytes": 61538304,
+              "sampledMax": {
+                "rss": 61521920,
+                "heapTotal": 12468224,
+                "heapUsed": 7815808,
+                "external": 5323755,
+                "arrayBuffers": 1666454
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 1,
+            "committed": 1,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": 1,
+            "transitions": 0,
+            "outputBytes": 2480,
+            "outputSha256": "b986c0e0b98f1b513e92cc4cd091bc4d93351b741b3fbe8d7c0c29393629e919"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 10,
+            "directoryScans": 2,
+            "directoryNames": 6,
+            "snapshotReads": 3,
+            "indexReads": 4,
+            "stageReads": 0,
+            "readCalls": 14,
+            "readBytes": 5377,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 2.571334,
+              "cpuMs": {
+                "user": 2.055,
+                "system": 0.721
+              },
+              "peakRssBytes": 47595520,
+              "sampledMax": {
+                "rss": 47595520,
+                "heapTotal": 7487488,
+                "heapUsed": 5130352,
+                "external": 2981905,
+                "arrayBuffers": 803108
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "small-16",
+      "measuredAt": "2026-12-12T16:43:16.550Z",
+      "command": "node bench/history-performance.mjs --scenario small-16 --out-dir /tmp/contract-watch-41-final-small-16 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 4,
+          "count": 16,
+          "pending": 0,
+          "staged": 0,
+          "codeBytes": 32,
+          "padTo": 0,
+          "keepLast": null,
+          "unknownGenesis": false
+        },
+        "names": 33,
+        "bytes": 27874,
+        "snapshotBytes": 17488,
+        "indexBytes": 10386,
+        "stageBytes": 0,
+        "contentSha256": "46d2ddf27a462d9b714c34a09d5ed215e64320f0ba8293dfb14c97d09b215778"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 178.554083,
+              "cpuMs": {
+                "user": 14.412,
+                "system": 27.598
+              },
+              "peakRssBytes": 55132160,
+              "sampledMax": {
+                "rss": 55132160,
+                "heapTotal": 10371072,
+                "heapUsed": 6207576,
+                "external": 2986810,
+                "arrayBuffers": 834684
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 9.570334,
+              "cpuMs": {
+                "user": 10.107,
+                "system": 3.401
+              },
+              "peakRssBytes": 65060864,
+              "sampledMax": {
+                "rss": 65060864,
+                "heapTotal": 12730368,
+                "heapUsed": 8156000,
+                "external": 4579298,
+                "arrayBuffers": 921997
+              }
+            },
+            {
+              "elapsedMs": 9.418958,
+              "cpuMs": {
+                "user": 10.07,
+                "system": 3.4
+              },
+              "peakRssBytes": 64634880,
+              "sampledMax": {
+                "rss": 64634880,
+                "heapTotal": 12730368,
+                "heapUsed": 8038064,
+                "external": 4569504,
+                "arrayBuffers": 912203
+              }
+            },
+            {
+              "elapsedMs": 9.561209,
+              "cpuMs": {
+                "user": 10.06,
+                "system": 3.439
+              },
+              "peakRssBytes": 65110016,
+              "sampledMax": {
+                "rss": 65110016,
+                "heapTotal": 12468224,
+                "heapUsed": 8074776,
+                "external": 4575001,
+                "arrayBuffers": 917700
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 16,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 167,
+            "outputSha256": "d66aaa32a298cdfd5bda8d72c40e21fd058755a0b6dac5f39bb677f5b926c64e"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 35,
+            "directoryScans": 1,
+            "directoryNames": 33,
+            "snapshotReads": 16,
+            "indexReads": 17,
+            "stageReads": 0,
+            "readCalls": 66,
+            "readBytes": 27874,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 18.327167,
+              "cpuMs": {
+                "user": 16.918,
+                "system": 7.202
+              },
+              "peakRssBytes": 65601536,
+              "sampledMax": {
+                "rss": 65601536,
+                "heapTotal": 12730368,
+                "heapUsed": 8096800,
+                "external": 9356567,
+                "arrayBuffers": 921397
+              }
+            },
+            {
+              "elapsedMs": 18.588666,
+              "cpuMs": {
+                "user": 17.49,
+                "system": 7.377
+              },
+              "peakRssBytes": 65929216,
+              "sampledMax": {
+                "rss": 65929216,
+                "heapTotal": 12992512,
+                "heapUsed": 8080664,
+                "external": 7780701,
+                "arrayBuffers": 906706
+              }
+            },
+            {
+              "elapsedMs": 18.497208,
+              "cpuMs": {
+                "user": 16.868,
+                "system": 7.321
+              },
+              "peakRssBytes": 65634304,
+              "sampledMax": {
+                "rss": 65634304,
+                "heapTotal": 12730368,
+                "heapUsed": 8308408,
+                "external": 7780701,
+                "arrayBuffers": 2493966
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 1,
+            "committed": 16,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": 16,
+            "transitions": 15,
+            "outputBytes": 44343,
+            "outputSha256": "3719a9b3125fd276402e8300f47c581639762874ffbdc66915fd78d41f8ddac4"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 85,
+            "directoryScans": 2,
+            "directoryNames": 66,
+            "snapshotReads": 48,
+            "indexReads": 34,
+            "stageReads": 0,
+            "readCalls": 164,
+            "readBytes": 73236,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 8.648542,
+              "cpuMs": {
+                "user": 6.7,
+                "system": 4.081
+              },
+              "peakRssBytes": 53362688,
+              "sampledMax": {
+                "rss": 53362688,
+                "heapTotal": 10108928,
+                "heapUsed": 5255224,
+                "external": 10054683,
+                "arrayBuffers": 803108
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "small-64",
+      "measuredAt": "2026-12-12T16:43:17.131Z",
+      "command": "node bench/history-performance.mjs --scenario small-64 --out-dir /tmp/contract-watch-41-final-small-64 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 4,
+          "count": 64,
+          "pending": 0,
+          "staged": 0,
+          "codeBytes": 32,
+          "padTo": 0,
+          "keepLast": null,
+          "unknownGenesis": false
+        },
+        "names": 129,
+        "bytes": 110242,
+        "snapshotBytes": 69952,
+        "indexBytes": 40290,
+        "stageBytes": 0,
+        "contentSha256": "8d17d95d503deb8f2773c7e87f16b91228c6da5036fc46db5c35ff24fcad180e"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 803.727875,
+              "cpuMs": {
+                "user": 70.46,
+                "system": 235.597
+              },
+              "peakRssBytes": 58032128,
+              "sampledMax": {
+                "rss": 58032128,
+                "heapTotal": 10895360,
+                "heapUsed": 6951528,
+                "external": 29770340,
+                "arrayBuffers": 27618214
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 23.76925,
+              "cpuMs": {
+                "user": 23.072,
+                "system": 10.989
+              },
+              "peakRssBytes": 66469888,
+              "sampledMax": {
+                "rss": 66469888,
+                "heapTotal": 12730368,
+                "heapUsed": 9445448,
+                "external": 12408258,
+                "arrayBuffers": 8750957
+              }
+            },
+            {
+              "elapsedMs": 24.03475,
+              "cpuMs": {
+                "user": 23.289,
+                "system": 11.027
+              },
+              "peakRssBytes": 66306048,
+              "sampledMax": {
+                "rss": 66289664,
+                "heapTotal": 12992512,
+                "heapUsed": 9454536,
+                "external": 13196291,
+                "arrayBuffers": 9538990
+              }
+            },
+            {
+              "elapsedMs": 23.75625,
+              "cpuMs": {
+                "user": 23.148,
+                "system": 10.896
+              },
+              "peakRssBytes": 66289664,
+              "sampledMax": {
+                "rss": 66289664,
+                "heapTotal": 12468224,
+                "heapUsed": 9255088,
+                "external": 9256526,
+                "arrayBuffers": 5599225
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 64,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 167,
+            "outputSha256": "61eada510abb67f8afe42ffe5a9122d7ae11088dfe159dd8067c0f3ddb0cbbe4"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 131,
+            "directoryScans": 1,
+            "directoryNames": 129,
+            "snapshotReads": 64,
+            "indexReads": 65,
+            "stageReads": 0,
+            "readCalls": 258,
+            "readBytes": 110242,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 55.513667,
+              "cpuMs": {
+                "user": 46.171,
+                "system": 26.455
+              },
+              "peakRssBytes": 72482816,
+              "sampledMax": {
+                "rss": 72482816,
+                "heapTotal": 17842176,
+                "heapUsed": 10675432,
+                "external": 23460801,
+                "arrayBuffers": 19803500
+              }
+            },
+            {
+              "elapsedMs": 56.542708,
+              "cpuMs": {
+                "user": 51.254,
+                "system": 26.608
+              },
+              "peakRssBytes": 72056832,
+              "sampledMax": {
+                "rss": 72056832,
+                "heapTotal": 17580032,
+                "heapUsed": 11147856,
+                "external": 27400766,
+                "arrayBuffers": 23743465
+              }
+            },
+            {
+              "elapsedMs": 56.547792,
+              "cpuMs": {
+                "user": 47.047,
+                "system": 26.832
+              },
+              "peakRssBytes": 72597504,
+              "sampledMax": {
+                "rss": 72597504,
+                "heapTotal": 17842176,
+                "heapUsed": 10467040,
+                "external": 20308469,
+                "arrayBuffers": 16651168
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 1,
+            "committed": 64,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": 64,
+            "transitions": 63,
+            "outputBytes": 178375,
+            "outputSha256": "edbc1012bd162a2b6678a4bd19aab94b4b905a7786fef6931c3dee3d2e55e72c"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 325,
+            "directoryScans": 2,
+            "directoryNames": 258,
+            "snapshotReads": 192,
+            "indexReads": 130,
+            "stageReads": 0,
+            "readCalls": 644,
+            "readBytes": 290436,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 25.378,
+              "cpuMs": {
+                "user": 16.277,
+                "system": 14.109
+              },
+              "peakRssBytes": 56754176,
+              "sampledMax": {
+                "rss": 56754176,
+                "heapTotal": 10108928,
+                "heapUsed": 6306928,
+                "external": 25022310,
+                "arrayBuffers": 22872232
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "small-128",
+      "measuredAt": "2026-12-12T16:43:18.500Z",
+      "command": "node bench/history-performance.mjs --scenario small-128 --out-dir /tmp/contract-watch-41-final-small-128 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 4,
+          "count": 128,
+          "pending": 0,
+          "staged": 0,
+          "codeBytes": 32,
+          "padTo": 0,
+          "keepLast": null,
+          "unknownGenesis": false
+        },
+        "names": 257,
+        "bytes": 220095,
+        "snapshotBytes": 139904,
+        "indexBytes": 80191,
+        "stageBytes": 0,
+        "contentSha256": "46844e6fb8beb0c93240896f01911c5a841185ccc478069dfca907e2d0ff48dc"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 1669.936875,
+              "cpuMs": {
+                "user": 148.171,
+                "system": 566.414
+              },
+              "peakRssBytes": 58589184,
+              "sampledMax": {
+                "rss": 58589184,
+                "heapTotal": 10895360,
+                "heapUsed": 7067544,
+                "external": 24269701,
+                "arrayBuffers": 22117575
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 41.5465,
+              "cpuMs": {
+                "user": 31.931,
+                "system": 20.575
+              },
+              "peakRssBytes": 68599808,
+              "sampledMax": {
+                "rss": 68599808,
+                "heapTotal": 16924672,
+                "heapUsed": 9620680,
+                "external": 13985324,
+                "arrayBuffers": 10328023
+              }
+            },
+            {
+              "elapsedMs": 41.311625,
+              "cpuMs": {
+                "user": 31.828,
+                "system": 20.412
+              },
+              "peakRssBytes": 68419584,
+              "sampledMax": {
+                "rss": 68419584,
+                "heapTotal": 17186816,
+                "heapUsed": 9559864,
+                "external": 11619825,
+                "arrayBuffers": 7962524
+              }
+            },
+            {
+              "elapsedMs": 41.403375,
+              "cpuMs": {
+                "user": 31.991,
+                "system": 20.494
+              },
+              "peakRssBytes": 68386816,
+              "sampledMax": {
+                "rss": 68386816,
+                "heapTotal": 17186816,
+                "heapUsed": 9521928,
+                "external": 13196691,
+                "arrayBuffers": 9539390
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 168,
+            "outputSha256": "b5cc9032cfc079975a2ac15c178b97abd0cec60300c6796587ac3ab1f0830862"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 259,
+            "directoryScans": 1,
+            "directoryNames": 257,
+            "snapshotReads": 128,
+            "indexReads": 129,
+            "stageReads": 0,
+            "readCalls": 514,
+            "readBytes": 220095,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 103.311584,
+              "cpuMs": {
+                "user": 77.373,
+                "system": 50.515
+              },
+              "peakRssBytes": 75087872,
+              "sampledMax": {
+                "rss": 75087872,
+                "heapTotal": 18989056,
+                "heapUsed": 11823952,
+                "external": 20299477,
+                "arrayBuffers": 16642176
+              }
+            },
+            {
+              "elapsedMs": 104.340167,
+              "cpuMs": {
+                "user": 79.092,
+                "system": 50.905
+              },
+              "peakRssBytes": 74842112,
+              "sampledMax": {
+                "rss": 74842112,
+                "heapTotal": 18726912,
+                "heapUsed": 12074584,
+                "external": 22651887,
+                "arrayBuffers": 18994586
+              }
+            },
+            {
+              "elapsedMs": 103.738125,
+              "cpuMs": {
+                "user": 77.618,
+                "system": 51.162
+              },
+              "peakRssBytes": 75153408,
+              "sampledMax": {
+                "rss": 75137024,
+                "heapTotal": 19251200,
+                "heapUsed": 11982888,
+                "external": 21865454,
+                "arrayBuffers": 18208153
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": 128,
+            "transitions": 127,
+            "outputBytes": 356922,
+            "outputSha256": "0a8ac9b5145fb2034cf0734a16bcdc2fe1b172d3d8255286a938f44635ed7022"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 645,
+            "directoryScans": 2,
+            "directoryNames": 514,
+            "snapshotReads": 384,
+            "indexReads": 258,
+            "stageReads": 0,
+            "readCalls": 1284,
+            "readBytes": 580094,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 46.233833,
+              "cpuMs": {
+                "user": 25.682,
+                "system": 27.005
+              },
+              "peakRssBytes": 56983552,
+              "sampledMax": {
+                "rss": 56983552,
+                "heapTotal": 10371072,
+                "heapUsed": 6628008,
+                "external": 15564914,
+                "arrayBuffers": 13414836
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "large-v1",
+      "measuredAt": "2026-12-12T16:43:20.954Z",
+      "command": "node bench/history-performance.mjs --scenario large-v1 --out-dir /tmp/contract-watch-41-final-large-v1 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 1,
+          "count": 128,
+          "pending": 0,
+          "staged": 0,
+          "codeBytes": 131072,
+          "padTo": 524288,
+          "keepLast": null,
+          "unknownGenesis": false
+        },
+        "names": 257,
+        "bytes": 67189231,
+        "snapshotBytes": 67108864,
+        "indexBytes": 80367,
+        "stageBytes": 0,
+        "contentSha256": "b9fd43b3b83d2970dbf71b318fd557989adba2816bc8e8713c8ddc91b776a1bb"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 1794.010833,
+              "cpuMs": {
+                "user": 394.02,
+                "system": 419.476
+              },
+              "peakRssBytes": 101138432,
+              "sampledMax": {
+                "rss": 101138432,
+                "heapTotal": 35225600,
+                "heapUsed": 17282368,
+                "external": 30550217,
+                "arrayBuffers": 28398091
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 279.598375,
+              "cpuMs": {
+                "user": 271.484,
+                "system": 38.789
+              },
+              "peakRssBytes": 96944128,
+              "sampledMax": {
+                "rss": 96665600,
+                "heapTotal": 61177856,
+                "heapUsed": 26103416,
+                "external": 14767921,
+                "arrayBuffers": 11110620
+              }
+            },
+            {
+              "elapsedMs": 277.659334,
+              "cpuMs": {
+                "user": 269.936,
+                "system": 38.147
+              },
+              "peakRssBytes": 94584832,
+              "sampledMax": {
+                "rss": 94224384,
+                "heapTotal": 61440000,
+                "heapUsed": 26059768,
+                "external": 13193655,
+                "arrayBuffers": 9536354
+              }
+            },
+            {
+              "elapsedMs": 282.138959,
+              "cpuMs": {
+                "user": 274.636,
+                "system": 38.57
+              },
+              "peakRssBytes": 97484800,
+              "sampledMax": {
+                "rss": 94896128,
+                "heapTotal": 60342272,
+                "heapUsed": 25236504,
+                "external": 13192255,
+                "arrayBuffers": 9534954
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 168,
+            "outputSha256": "b5cc9032cfc079975a2ac15c178b97abd0cec60300c6796587ac3ab1f0830862"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 259,
+            "directoryScans": 1,
+            "directoryNames": 257,
+            "snapshotReads": 128,
+            "indexReads": 129,
+            "stageReads": 0,
+            "readCalls": 514,
+            "readBytes": 67189231,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 853.631375,
+              "cpuMs": {
+                "user": 793.501,
+                "system": 105.256
+              },
+              "peakRssBytes": 123142144,
+              "sampledMax": {
+                "rss": 118947840,
+                "heapTotal": 73154560,
+                "heapUsed": 37518024,
+                "external": 15156734,
+                "arrayBuffers": 11499433
+              }
+            },
+            {
+              "elapsedMs": 850.726583,
+              "cpuMs": {
+                "user": 790.391,
+                "system": 105.539
+              },
+              "peakRssBytes": 122109952,
+              "sampledMax": {
+                "rss": 120700928,
+                "heapTotal": 75677696,
+                "heapUsed": 40824856,
+                "external": 15156734,
+                "arrayBuffers": 11499433
+              }
+            },
+            {
+              "elapsedMs": 854.094875,
+              "cpuMs": {
+                "user": 793.923,
+                "system": 105.561
+              },
+              "peakRssBytes": 123404288,
+              "sampledMax": {
+                "rss": 121602048,
+                "heapTotal": 74006528,
+                "heapUsed": 38664208,
+                "external": 14370101,
+                "arrayBuffers": 10712800
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": 128,
+            "transitions": 127,
+            "outputBytes": 203488,
+            "outputSha256": "84636348e931d69fc3790bf4da9350778b2e78f6ce84b4563c40e4f42749327e"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 645,
+            "directoryScans": 2,
+            "directoryNames": 514,
+            "snapshotReads": 384,
+            "indexReads": 258,
+            "stageReads": 0,
+            "readCalls": 1284,
+            "readBytes": 201487326,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 70.134417,
+              "cpuMs": {
+                "user": 45.265,
+                "system": 31.574
+              },
+              "peakRssBytes": 78462976,
+              "sampledMax": {
+                "rss": 78462976,
+                "heapTotal": 10371072,
+                "heapUsed": 6921320,
+                "external": 34482106,
+                "arrayBuffers": 32332028
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "large-v4",
+      "measuredAt": "2026-12-12T16:43:26.519Z",
+      "command": "node bench/history-performance.mjs --scenario large-v4 --out-dir /tmp/contract-watch-41-final-large-v4 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 4,
+          "count": 128,
+          "pending": 0,
+          "staged": 0,
+          "codeBytes": 131072,
+          "padTo": 786432,
+          "keepLast": null,
+          "unknownGenesis": false
+        },
+        "names": 257,
+        "bytes": 100743743,
+        "snapshotBytes": 100663296,
+        "indexBytes": 80447,
+        "stageBytes": 0,
+        "contentSha256": "eb0ab6d0fc93a8bfef8c8208744633c229f434b49f44a947348eba9a4b905314"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 1962.190916,
+              "cpuMs": {
+                "user": 562.709,
+                "system": 398.397
+              },
+              "peakRssBytes": 128598016,
+              "sampledMax": {
+                "rss": 128598016,
+                "heapTotal": 61014016,
+                "heapUsed": 25992312,
+                "external": 27923265,
+                "arrayBuffers": 25771139
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 428.050792,
+              "cpuMs": {
+                "user": 404.379,
+                "system": 50.231
+              },
+              "peakRssBytes": 117342208,
+              "sampledMax": {
+                "rss": 117342208,
+                "heapTotal": 75202560,
+                "heapUsed": 46570640,
+                "external": 10826356,
+                "arrayBuffers": 7169055
+              }
+            },
+            {
+              "elapsedMs": 431.740792,
+              "cpuMs": {
+                "user": 412.168,
+                "system": 50.523
+              },
+              "peakRssBytes": 112885760,
+              "sampledMax": {
+                "rss": 112885760,
+                "heapTotal": 79036416,
+                "heapUsed": 43316496,
+                "external": 11610989,
+                "arrayBuffers": 7953688
+              }
+            },
+            {
+              "elapsedMs": 432.385958,
+              "cpuMs": {
+                "user": 412.999,
+                "system": 50.288
+              },
+              "peakRssBytes": 112672768,
+              "sampledMax": {
+                "rss": 112672768,
+                "heapTotal": 79036416,
+                "heapUsed": 43316320,
+                "external": 10828956,
+                "arrayBuffers": 7171655
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 168,
+            "outputSha256": "b5cc9032cfc079975a2ac15c178b97abd0cec60300c6796587ac3ab1f0830862"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 259,
+            "directoryScans": 1,
+            "directoryNames": 257,
+            "snapshotReads": 128,
+            "indexReads": 129,
+            "stageReads": 0,
+            "readCalls": 514,
+            "readBytes": 100743743,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 1404.83375,
+              "cpuMs": {
+                "user": 1314.515,
+                "system": 143.2
+              },
+              "peakRssBytes": 137641984,
+              "sampledMax": {
+                "rss": 133627904,
+                "heapTotal": 90865664,
+                "heapUsed": 54882720,
+                "external": 14232626,
+                "arrayBuffers": 10575325
+              }
+            },
+            {
+              "elapsedMs": 1408.635,
+              "cpuMs": {
+                "user": 1330.043,
+                "system": 143.917
+              },
+              "peakRssBytes": 131514368,
+              "sampledMax": {
+                "rss": 131514368,
+                "heapTotal": 87556096,
+                "heapUsed": 51820280,
+                "external": 14232626,
+                "arrayBuffers": 10575325
+              }
+            },
+            {
+              "elapsedMs": 1384.043625,
+              "cpuMs": {
+                "user": 1296.242,
+                "system": 142.558
+              },
+              "peakRssBytes": 138870784,
+              "sampledMax": {
+                "rss": 138870784,
+                "heapTotal": 91865088,
+                "heapUsed": 55671864,
+                "external": 14232626,
+                "arrayBuffers": 10575325
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": 128,
+            "transitions": 127,
+            "outputBytes": 360650,
+            "outputSha256": "5103db0754d5458dac0f042532a5690a15cbee2f509b4044b17c62af1ef5403c"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 645,
+            "directoryScans": 2,
+            "directoryNames": 514,
+            "snapshotReads": 384,
+            "indexReads": 258,
+            "stageReads": 0,
+            "readCalls": 1284,
+            "readBytes": 302150782,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 82.160083,
+              "cpuMs": {
+                "user": 54.93,
+                "system": 33.973
+              },
+              "peakRssBytes": 91881472,
+              "sampledMax": {
+                "rss": 91881472,
+                "heapTotal": 10371072,
+                "heapUsed": 6624264,
+                "external": 29752308,
+                "arrayBuffers": 27602230
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "pending-v4",
+      "measuredAt": "2026-12-12T16:43:34.354Z",
+      "command": "node bench/history-performance.mjs --scenario pending-v4 --out-dir /tmp/contract-watch-41-final-pending-v4 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 4,
+          "count": 128,
+          "pending": 254,
+          "staged": 1,
+          "codeBytes": 131072,
+          "padTo": 786432,
+          "keepLast": null,
+          "unknownGenesis": false
+        },
+        "names": 512,
+        "bytes": 301283903,
+        "snapshotBytes": 300417024,
+        "indexBytes": 80447,
+        "stageBytes": 786432,
+        "contentSha256": "a5737d8700c1d86945fcca863f7a2a9d71ae9caf968bbf5df19f0374974008f4"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 4155.059708,
+              "cpuMs": {
+                "user": 1452.506,
+                "system": 674.505
+              },
+              "peakRssBytes": 134692864,
+              "sampledMax": {
+                "rss": 134692864,
+                "heapTotal": 61030400,
+                "heapUsed": 25991192,
+                "external": 36589117,
+                "arrayBuffers": 34440502
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 1206.628042,
+              "cpuMs": {
+                "user": 1124.213,
+                "system": 125.665
+              },
+              "peakRssBytes": 123273216,
+              "sampledMax": {
+                "rss": 123273216,
+                "heapTotal": 88866816,
+                "heapUsed": 52991248,
+                "external": 10822956,
+                "arrayBuffers": 7165655
+              }
+            },
+            {
+              "elapsedMs": 1198.661,
+              "cpuMs": {
+                "user": 1112.619,
+                "system": 125.53
+              },
+              "peakRssBytes": 123420672,
+              "sampledMax": {
+                "rss": 122880000,
+                "heapTotal": 87228416,
+                "heapUsed": 51441048,
+                "external": 10040923,
+                "arrayBuffers": 6383622
+              }
+            },
+            {
+              "elapsedMs": 1205.659625,
+              "cpuMs": {
+                "user": 1122.851,
+                "system": 126.859
+              },
+              "peakRssBytes": 123731968,
+              "sampledMax": {
+                "rss": 121520128,
+                "heapTotal": 87228416,
+                "heapUsed": 51342528,
+                "external": 11610989,
+                "arrayBuffers": 7953688
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 254,
+            "staged": 1,
+            "commandExitCode": 1,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 169,
+            "outputSha256": "c6e25ad4b585521482243432318d5eeea17f0a5db7791085cfcd413f5e1e08b9"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 513,
+            "directoryScans": 1,
+            "directoryNames": 512,
+            "snapshotReads": 382,
+            "indexReads": 129,
+            "stageReads": 0,
+            "readCalls": 1022,
+            "readBytes": 300497471,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 2997.51025,
+              "cpuMs": {
+                "user": 2791.785,
+                "system": 296.114
+              },
+              "peakRssBytes": 141148160,
+              "sampledMax": {
+                "rss": 141148160,
+                "heapTotal": 91602944,
+                "heapUsed": 55283536,
+                "external": 14232626,
+                "arrayBuffers": 10575325
+              }
+            },
+            {
+              "elapsedMs": 2918.080209,
+              "cpuMs": {
+                "user": 2714.044,
+                "system": 296.676
+              },
+              "peakRssBytes": 148045824,
+              "sampledMax": {
+                "rss": 142770176,
+                "heapTotal": 87228416,
+                "heapUsed": 51435968,
+                "external": 13972082,
+                "arrayBuffers": 10314781
+              }
+            },
+            {
+              "elapsedMs": 2926.585209,
+              "cpuMs": {
+                "user": 2722.345,
+                "system": 298.228
+              },
+              "peakRssBytes": 149028864,
+              "sampledMax": {
+                "rss": 149012480,
+                "heapTotal": 91389952,
+                "heapUsed": 55159896,
+                "external": 14234226,
+                "arrayBuffers": 10576925
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 1,
+            "committed": 128,
+            "pending": 254,
+            "staged": 1,
+            "commandExitCode": 0,
+            "observations": 128,
+            "transitions": 127,
+            "outputBytes": 360652,
+            "outputSha256": "37ef3a4eeee874320bfc2fe53e606f31c34509cc119e1a7b4bb38972fd308081"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 1153,
+            "directoryScans": 2,
+            "directoryNames": 1024,
+            "snapshotReads": 892,
+            "indexReads": 258,
+            "stageReads": 0,
+            "readCalls": 2300,
+            "readBytes": 701658238,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 195.104,
+              "cpuMs": {
+                "user": 138.167,
+                "system": 72.577
+              },
+              "peakRssBytes": 94814208,
+              "sampledMax": {
+                "rss": 94814208,
+                "heapTotal": 10534912,
+                "heapUsed": 7043688,
+                "external": 36844169,
+                "arrayBuffers": 33118625
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "retained-v4",
+      "measuredAt": "2026-12-12T16:43:51.459Z",
+      "command": "node bench/history-performance.mjs --scenario retained-v4 --out-dir /tmp/contract-watch-41-final-retained-v4 --runs 3",
+      "fixture": {
+        "options": {
+          "version": 4,
+          "count": 16,
+          "pending": 0,
+          "staged": 0,
+          "codeBytes": 131072,
+          "padTo": 786432,
+          "keepLast": 15,
+          "unknownGenesis": false
+        },
+        "names": 33,
+        "bytes": 12593942,
+        "snapshotBytes": 12582912,
+        "indexBytes": 11030,
+        "stageBytes": 0,
+        "contentSha256": "d6c6f97cc670446a2efab62351941cb816eb26910fde2648ed57317ac7f915cb"
+      },
+      "sourcePreserved": true,
+      "resultsChecked": true,
+      "phases": {
+        "generate": {
+          "samples": [
+            {
+              "elapsedMs": 234.777584,
+              "cpuMs": {
+                "user": 68.919,
+                "system": 30.987
+              },
+              "peakRssBytes": 77725696,
+              "sampledMax": {
+                "rss": 77725696,
+                "heapTotal": 29523968,
+                "heapUsed": 12025600,
+                "external": 17846875,
+                "arrayBuffers": 15694749
+              }
+            }
+          ]
+        },
+        "verify": {
+          "samples": [
+            {
+              "elapsedMs": 68.1005,
+              "cpuMs": {
+                "user": 76.251,
+                "system": 8.11
+              },
+              "peakRssBytes": 88162304,
+              "sampledMax": {
+                "rss": 88162304,
+                "heapTotal": 41451520,
+                "heapUsed": 23691376,
+                "external": 8557306,
+                "arrayBuffers": 4900005
+              }
+            },
+            {
+              "elapsedMs": 66.743416,
+              "cpuMs": {
+                "user": 74.72,
+                "system": 7.885
+              },
+              "peakRssBytes": 88129536,
+              "sampledMax": {
+                "rss": 88129536,
+                "heapTotal": 41189376,
+                "heapUsed": 23691376,
+                "external": 8557306,
+                "arrayBuffers": 4900005
+              }
+            },
+            {
+              "elapsedMs": 65.950417,
+              "cpuMs": {
+                "user": 70.784,
+                "system": 7.876
+              },
+              "peakRssBytes": 86392832,
+              "sampledMax": {
+                "rss": 84164608,
+                "heapTotal": 36782080,
+                "heapUsed": 19434616,
+                "external": 8557106,
+                "arrayBuffers": 4899805
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-result",
+            "schemaVersion": 1,
+            "committed": 16,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": null,
+            "transitions": null,
+            "outputBytes": 167,
+            "outputSha256": "d66aaa32a298cdfd5bda8d72c40e21fd058755a0b6dac5f39bb677f5b926c64e"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 35,
+            "directoryScans": 1,
+            "directoryNames": 33,
+            "snapshotReads": 16,
+            "indexReads": 17,
+            "stageReads": 0,
+            "readCalls": 66,
+            "readBytes": 12593942,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "timeline": {
+          "samples": [
+            {
+              "elapsedMs": 195.590667,
+              "cpuMs": {
+                "user": 200.42,
+                "system": 19.98
+              },
+              "peakRssBytes": 106168320,
+              "sampledMax": {
+                "rss": 105693184,
+                "heapTotal": 68403200,
+                "heapUsed": 34484184,
+                "external": 14234226,
+                "arrayBuffers": 10576925
+              }
+            },
+            {
+              "elapsedMs": 193.557334,
+              "cpuMs": {
+                "user": 197.967,
+                "system": 20.215
+              },
+              "peakRssBytes": 105922560,
+              "sampledMax": {
+                "rss": 105447424,
+                "heapTotal": 68141056,
+                "heapUsed": 34484216,
+                "external": 14234226,
+                "arrayBuffers": 10576925
+              }
+            },
+            {
+              "elapsedMs": 193.500791,
+              "cpuMs": {
+                "user": 198.128,
+                "system": 19.903
+              },
+              "peakRssBytes": 105922560,
+              "sampledMax": {
+                "rss": 105463808,
+                "heapTotal": 68141056,
+                "heapUsed": 34484704,
+                "external": 14234226,
+                "arrayBuffers": 10576925
+              }
+            }
+          ],
+          "result": {
+            "kind": "contract-watch-history-timeline",
+            "schemaVersion": 2,
+            "committed": 16,
+            "pending": 0,
+            "staged": 0,
+            "commandExitCode": 0,
+            "observations": 16,
+            "transitions": 15,
+            "outputBytes": 45531,
+            "outputSha256": "c420c38c455dc4361588e8c3cbcb101151de48b491b766409361672ea868fff6"
+          },
+          "io": {
+            "openHandles": 0,
+            "peakOpenHandles": 2,
+            "opens": 85,
+            "directoryScans": 2,
+            "directoryNames": 66,
+            "snapshotReads": 48,
+            "indexReads": 34,
+            "stageReads": 0,
+            "readCalls": 164,
+            "readBytes": 37770796,
+            "maxReadBufferBytes": 786433
+          }
+        },
+        "audit": {
+          "samples": [
+            {
+              "elapsedMs": 13.323916,
+              "cpuMs": {
+                "user": 10.34,
+                "system": 5.04
+              },
+              "peakRssBytes": 61882368,
+              "sampledMax": {
+                "rss": 61882368,
+                "heapTotal": 10108928,
+                "heapUsed": 5321008,
+                "external": 10841516,
+                "arrayBuffers": 3166807
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

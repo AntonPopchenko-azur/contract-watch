@@ -38,7 +38,8 @@ Item 37 adds explicit scoped provider-read diagnostics on 2026-12-01.
 Item 38 adds explicit two-provider byte comparison with independent bindings on 2026-12-04.
 Item 39 adds explicit offline field-significance rules with complete factual evidence on 2026-12-09.
 Item 40 adds passive offline Markdown/HTML exports of one saved snapshot on 2026-12-12.
-Items 41–45 have not started.
+Item 41 adds reproducible bounded offline history performance measurements on 2026-12-12.
+Items 42–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -529,10 +530,31 @@ There is no worker-owned scheduler or automatic endless backlog.
   Completed 2026-12-12. Existing commands/schemas are preserved; no automatic
   migration, environment lookup, templates, dependencies or item 41 behavior.
 
+- [x] **41 — Large-history performance.** Add a built-ins-only development
+  harness with eight deterministic synthetic scenarios: 1–128 observations,
+  v1/v4 maximum files/code, 512 names with pending/staged data, and retained
+  original-ordinal gaps. Generate only a new private directory, preserve it on
+  errors and never overwrite or recursively clean caller paths. Separate setup,
+  verify/timeline and preservation audit into finite child processes; record
+  monotonic/CPU time, process peak RSS, sampled heap/external memory, read bytes,
+  output hashes and handle counts. Bound repetitions to three, child/output
+  resources, and signal-driven stopping without claiming hard filesystem time.
+  All eight three-run baselines passed on Node 22.22.3 / Darwin arm64. Maximum
+  v4 indexed timeline median was 1404.83 ms; the 512-name pending scenario was
+  2926.59 ms with maximum observed process RSS 142.12 MiB. Record exact data,
+  samples, platform, commands and limitations in HISTORY-PERFORMANCE.md and its
+  compact JSON baseline. Derive coupled byte/pass bounds and metadata/adjacent
+  snapshot retention; existing strict passes need no production-code change.
+  Add 37 meaningful tests for independent expected values, versions, missing
+  genesis, code/size/count limits, retention gaps, no-overwrite, exact read work,
+  closed resources, failures, offline operation and source preservation. All
+  3611 tests pass in npm test and npm run check; demo, changed-JS syntax, links,
+  diff and real SIGTERM stopping checks pass. Completed 2026-12-12. Existing
+  schemas, CLI output/exits, history limits and validation/race checks remain
+  intact; no dependencies, workflow edits or item 42 behavior.
+
 ## Planned increments
 
-- [ ] **41 — Large-history performance.** Measure and bound memory/time for
-  history analysis using generated fixtures and documented operating limits.
 - [ ] **42 — Protocol fuzz corpus.** Add deterministic malformed-data generation
   around parsers and snapshot validation, minimizing any discovered regressions.
 - [ ] **43 — Supported-platform verification.** Run file/cancellation behavior on
