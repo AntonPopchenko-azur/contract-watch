@@ -1395,6 +1395,18 @@ and loopback-only fake HTTP servers. It never contacts a real chain and does not
 need credentials. Environments that block listening on `127.0.0.1` must grant
 that local test capability. Do not substitute production RPC calls for tests.
 
+The bounded deterministic protocol corpus runs inside `npm test` for two fixed
+seeds. To run or replay it explicitly:
+
+```sh
+node fuzz/protocol-corpus.mjs
+node fuzz/protocol-corpus.mjs --seed c0ffee42 --case json/duplicate-escaped --minimize
+```
+
+It tests real parsers/validators using generated synthetic data, private temporary
+files and loopback RPC only. A correctly rejected malformed case is a passing
+test. See [case IDs, independent oracles, bounded reduction and coverage limits](docs/PROTOCOL-CORPUS.md).
+
 The active [CI workflow](.github/workflows/ci.yml) checks Node.js 22 and 24 on
 pushes to `main` and pull requests. It runs the offline install, `npm run check`,
 and the synthetic demo with no RPC secrets and only read access to repository

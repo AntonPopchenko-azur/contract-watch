@@ -1,5 +1,9 @@
 # Protocol and snapshot formats
 
+Added 2026-12-15, the development [deterministic protocol corpus](PROTOCOL-CORPUS.md)
+exercises real strict-parser, snapshot v1–v4 and selected RPC/ABI boundaries with
+explicit oracles and bounded replay/reduction. Existing protocol behavior is unchanged.
+
 Explicit offline [`export FILE --format markdown|html`](EXPORTS.md), added
 2026-12-12, renders one strict saved snapshot as a passive report on stdout.
 The separate presentation v1 retains raw words, code fingerprints, source and

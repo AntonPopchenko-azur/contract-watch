@@ -39,7 +39,8 @@ Item 38 adds explicit two-provider byte comparison with independent bindings on 
 Item 39 adds explicit offline field-significance rules with complete factual evidence on 2026-12-09.
 Item 40 adds passive offline Markdown/HTML exports of one saved snapshot on 2026-12-12.
 Item 41 adds reproducible bounded offline history performance measurements on 2026-12-12.
-Items 42–45 have not started.
+Item 42 adds a finite deterministic protocol corpus with replay and bounded reduction on 2026-12-15.
+Items 43–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -553,10 +554,33 @@ There is no worker-owned scheduler or automatic endless backlog.
   schemas, CLI output/exits, history limits and validation/race checks remain
   intact; no dependencies, workflow edits or item 42 behavior.
 
+- [x] **42 — Protocol fuzz corpus.** Add built-ins-only deterministic generation
+  against real strict JSON, snapshot v1–v4, quantity/chain/data/word, beacon ABI,
+  strict export-file and JSON-RPC boundaries. Hand-authored controls and explicit
+  mutation oracles distinguish JSON syntax, strict duplicate/depth policy and
+  snapshot/protocol validity; exact integers, raw words and linked provenance/
+  genesis/implementation states remain visible. Fixed case IDs, seed/manifest
+  fingerprints and a closed CLI reproduce failures without raw input or errors
+  in output. Bound generation to 512 cases, 1 MiB + 1 byte each, 32 MiB total and
+  depth 8; current two CI seeds each run 360 cases, 93 accepted controls and 267
+  expected rejections. Automatic reduction preserves its independent oracle and
+  mismatch signature, with at most 4 KiB input, 256 attempts, 128 probes and
+  512 KiB probed bytes; record replayable steps, unchanged/ineligible states and
+  budget exhaustion without claiming global minimality. Use only fresh temporary
+  files and loopback RPC, closing resources and preserving production failures'
+  empty stdout/no-output-file behavior. The 746 focused tests include every
+  generated case, independent expectations, reproducibility, injected reducer
+  faults, file/transport closure and CLI failure regressions. Both seeds and
+  named replays passed with zero production mismatches; no discovered regression
+  vectors or production-code fixes were needed. All 4357 tests pass in npm test
+  and npm run check; demo, five changed-JS syntax checks, 95 local links/anchors
+  and diff checks pass. Document commands, oracles, reduction and coverage limits
+  in PROTOCOL-CORPUS.md. Completed 2026-12-15. Existing schemas, CLI outputs/exits,
+  validation/byte limits and workflows remain unchanged; no dependencies,
+  external endpoints, persistent fuzz service or item 43 behavior.
+
 ## Planned increments
 
-- [ ] **42 — Protocol fuzz corpus.** Add deterministic malformed-data generation
-  around parsers and snapshot validation, minimizing any discovered regressions.
 - [ ] **43 — Supported-platform verification.** Run file/cancellation behavior on
   Linux and macOS, document filesystem differences and reproducible failures.
 - [ ] **44 — Packaging rehearsal.** Verify a local source archive includes the
