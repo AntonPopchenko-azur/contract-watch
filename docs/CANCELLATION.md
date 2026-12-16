@@ -151,6 +151,9 @@ new destination; inspect any interrupted destination before manual removal.
 
 ## Verification and references
 
+The [2026-12-16 platform verification](PLATFORMS.md) records actual macOS and
+Linux executions, commands, native filesystem observations and untested limits.
+
 Regression tests use only loopback servers, disposable directories and real
 child CLI SIGINT/SIGTERM. IPC barriers position interrupts at config, request,
 backoff, 30-second Retry-After, mkdir, open, partial write, fsync, close, link and

@@ -135,6 +135,10 @@ record is not itself corruption; its fields still must exactly match.
 
 ## Publication, concurrency and recovery
 
+See [platform verification](PLATFORMS.md) for actual macOS/Linux executions of
+these publication, interruption and recovery boundaries, including filesystem
+and permission limits.
+
 Each file is written to a new `.cw-stage-<UUIDv4>.tmp` in the target directory,
 flushed with file fsync, and its write handle closed before a same-directory
 hard link publishes the final name without replacement. A retained read handle

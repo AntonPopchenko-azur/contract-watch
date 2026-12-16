@@ -1395,6 +1395,13 @@ and loopback-only fake HTTP servers. It never contacts a real chain and does not
 need credentials. Environments that block listening on `127.0.0.1` must grant
 that local test capability. Do not substitute production RPC calls for tests.
 
+File publication, bounded reads, history recovery and real SIGINT/SIGTERM
+behavior have been exercised on macOS arm64 and Linux x64. See the
+[dated platform evidence, focused commands and filesystem limits](docs/PLATFORMS.md).
+The native filesystem tests record Node/kernel/architecture, raw filesystem
+type and case-alias behavior in test diagnostics; these are observations of the
+test volume, not guarantees for every filesystem on that OS.
+
 The bounded deterministic protocol corpus runs inside `npm test` for two fixed
 seeds. To run or replay it explicitly:
 

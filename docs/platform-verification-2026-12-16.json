@@ -1,0 +1,323 @@
+{
+  "kind": "contract-watch-platform-verification",
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "bf7528b67d59d3cdb902837db1b443b506f72b3a",
+  "scope": "Real macOS execution and existing Linux baseline logs; final-change CI must be checked by its exact SHA. No platform emulation.",
+  "productionCodeChanged": false,
+  "macOS": {
+    "testedOn": "2026-12-16",
+    "os": {
+      "name": "macOS",
+      "version": "27.2.1",
+      "build": "26B131"
+    },
+    "npm": "10.9.8",
+    "native": {
+      "schemaVersion": 1,
+      "node": "v22.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernelRelease": "27.2.0",
+      "effectiveRoot": false,
+      "umask": "22",
+      "temporaryFs": {
+        "type": "26",
+        "blockSize": "4096"
+      },
+      "checkoutFs": {
+        "type": "26",
+        "blockSize": "4096"
+      },
+      "caseAliases": true
+    },
+    "filesystemName": "not verified: diskutil unavailable (DiskManagement framework)",
+    "checks": [
+      {
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "test/platform-files.test.js",
+          "test/files-diff.test.js",
+          "test/cancellation.test.js",
+          "test/history.test.js",
+          "test/migration.test.js",
+          "test/config.test.js",
+          "test/inspect.test.js",
+          "test/snapshot-export.test.js",
+          "test/timeline.test.js",
+          "test/retention.test.js",
+          "test/retention-boundaries.test.js",
+          "test/watch-files.test.js"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 772,
+          "pass": 772,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "durationMs": 12289.50425,
+        "finishedAt": "2026-12-16T16:37:07.917819+00:00",
+        "logSha256": "411f1994df1bb869d89f22f2420fb3756a3233e048f97bae842abaea3025e30a"
+      },
+      {
+        "command": [
+          "npm",
+          "test"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 4359,
+          "pass": 4359,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "durationMs": 39615.146208,
+        "finishedAt": "2026-12-16T16:38:27.503509+00:00",
+        "logSha256": "99997c6189fc539bb54a46c2599760969b545f16d8e1d232fa43cb3922a85702"
+      },
+      {
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 4359,
+          "pass": 4359,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "durationMs": 39886.083,
+        "finishedAt": "2026-12-16T16:40:33.219203+00:00",
+        "logSha256": "ccc31550224cbd1ee36d32f251c482250407dcc0055a6087bee9298f98833770"
+      }
+    ],
+    "replays": [
+      {
+        "name": "native",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "test/platform-files.test.js"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "logSha256": "4771841db76e8e5c2fc99c64ee7be3f3bafe6b2dbead307ef9ca11504f96f74b"
+      },
+      {
+        "name": "signal",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=real CLI SIGTERM: single after-link",
+          "test/cancellation.test.js"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "logSha256": "868b699804a97c035734b1120f3460c0fe544b49b1dc2253a71981c0cce0ed28"
+      },
+      {
+        "name": "foreign",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=rollback preserves foreign output",
+          "test/cancellation.test.js"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "logSha256": "313e2004de888ca5fbd2e106384970d43e28b2ccabbb2e158e5130d85e35e9e2"
+      },
+      {
+        "name": "history",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=real SIGINT at entry/after-link",
+          "test/history.test.js"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "logSha256": "7ec4b4f9ded23aefb9c6d5cd33708ee5bf8e87984e4f491a64bf646398a5a614"
+      },
+      {
+        "name": "read-race",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=replacement between lstat/open",
+          "test/snapshot-export.test.js"
+        ],
+        "exit": 0,
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "logSha256": "30238960d38675e5c34b7ec3d2a04b7265448d4b8f1469725cf03ffd06567435"
+      },
+      {
+        "name": "demo",
+        "command": [
+          "npm",
+          "run",
+          "demo"
+        ],
+        "exit": 0,
+        "counts": {},
+        "logSha256": "30682999d84090b7f4d38663b77d391a9d0bb6caf6ff0e0165dea4f61c870239"
+      }
+    ]
+  },
+  "linuxBaseline": {
+    "reviewedOn": "2026-12-16",
+    "sourceSha": "bf7528b67d59d3cdb902837db1b443b506f72b3a",
+    "runId": 49513158427,
+    "runUrl": "https://github.com/AntonPopchenko-azur/contract-watch/actions/runs/49513158427",
+    "unchangedFocusedFiles": {
+      "test/files-diff.test.js": "07b1c5ed19b199b1d0374c55d77cafe7a513ce73b790d3f3d2264b25b4af3990",
+      "test/cancellation.test.js": "7f5ae7c065edc81e259073c8ab48230c7a47fb0c0b2e093409fe4f2f8c4204dd",
+      "test/history.test.js": "8d2c81df616a637465925828bb0fa996c3b2e35a165001b6fe76f493c4817fbe",
+      "test/migration.test.js": "f7248718f8dec853cb975423a8bf984bc45d37863513469e5401b2e23141e228",
+      "test/config.test.js": "017b18178730b1c7d386c4cff81540151c41868882ccfdcfd2eb0bc0e220445a",
+      "test/inspect.test.js": "634f31e6f6dabb3c3685dd4b9bf7611a9e820d874828a175d3afb8535737efc4",
+      "test/snapshot-export.test.js": "6ecdec5bb857b4d5a31411139d3ad967a5f125a139d7ee103dbdcf3c652a2c6e",
+      "test/timeline.test.js": "9200b01b3ed2c96b4bded1f19ced6cc207a9a46a40a940c3c3d0f72e13232647",
+      "test/retention.test.js": "06e44690e4c782d558dd76cdf8c1e5527dc86d9dff6928f1448f27b9ffc1cb33",
+      "test/retention-boundaries.test.js": "d24ef216bc7bdc67cc7cf755a6a8bf7662b9d745abbd95d90fc5554aca59149d",
+      "test/watch-files.test.js": "3bc4b867cf755d7f5d6b5d0767bf6eab133802838d8286624d9b97df783561db"
+    },
+    "jobs": [
+      {
+        "id": 152432873148,
+        "name": "Node.js 24",
+        "url": "https://github.com/AntonPopchenko-azur/contract-watch/actions/runs/49513158427/job/152432873148",
+        "node": "v24.22.3",
+        "architecture": "x64",
+        "os": "Ubuntu 26.04.1 LTS",
+        "runnerImage": "ubuntu-26.04 20261129.15.1",
+        "testedOn": "2026-12-15",
+        "counts": {
+          "tests": 4357,
+          "pass": 4357,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit": 0,
+        "commands": [
+          "npm ci --ignore-scripts --offline --no-audit --no-fund",
+          "npm run check",
+          "npm run demo"
+        ],
+        "focusedTopLevelLabelsPresent": 672,
+        "logSha256": "cdc0162b087dfbae02d3d516e987cffc173a9970bca192b707b8b509f19d2f9c",
+        "kernelRelease": null,
+        "filesystemType": null,
+        "caseAliases": null,
+        "note": "Kernel/filesystem metadata not recorded in this baseline; do not infer from runner label."
+      },
+      {
+        "id": 152432873961,
+        "name": "Node.js 22",
+        "url": "https://github.com/AntonPopchenko-azur/contract-watch/actions/runs/49513158427/job/152432873961",
+        "node": "v22.23.5",
+        "architecture": "x64",
+        "os": "Ubuntu 26.04.1 LTS",
+        "runnerImage": "ubuntu-26.04 20261129.15.1",
+        "testedOn": "2026-12-15",
+        "counts": {
+          "tests": 4357,
+          "pass": 4357,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit": 0,
+        "commands": [
+          "npm ci --ignore-scripts --offline --no-audit --no-fund",
+          "npm run check",
+          "npm run demo"
+        ],
+        "focusedTopLevelLabelsPresent": 672,
+        "logSha256": "fc5c76126f7213ebe84f4d29ce5c2739545bda5e9b160c03a69431649c646383",
+        "kernelRelease": null,
+        "filesystemType": null,
+        "caseAliases": null,
+        "note": "Kernel/filesystem metadata not recorded in this baseline; do not infer from runner label."
+      }
+    ],
+    "labelCheckNote": "Supplementary display-label comparison normalizes TAP escaping versus the Node 24 spec reporter; source hashes bind the unchanged files.",
+    "localFocusedCommandForSourceComparison": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "test/platform-files.test.js",
+      "test/files-diff.test.js",
+      "test/cancellation.test.js",
+      "test/history.test.js",
+      "test/migration.test.js",
+      "test/config.test.js",
+      "test/inspect.test.js",
+      "test/snapshot-export.test.js",
+      "test/timeline.test.js",
+      "test/retention.test.js",
+      "test/retention-boundaries.test.js",
+      "test/watch-files.test.js"
+    ],
+    "focusedStandaloneInvocationOnLinux": false,
+    "unchangedFocusedSubsetTests": 770
+  },
+  "newTests": {
+    "file": "test/platform-files.test.js",
+    "sha256": "9663be4364f4aa2d24462dd98ddd5dba472b131f7a02a25542d77dc7584603b6",
+    "count": 2,
+    "description": "Native case alias collision and same-size hard-link edit preservation during owned-output rollback. Included in the existing CI glob on future commits."
+  },
+  "unexpectedProductFailures": 0,
+  "limitations": [
+    "Linux baseline did not emit native kernel/filesystem/umask/case metadata. Null means not recorded.",
+    "Local diskutil identification unavailable; raw Darwin statfs type 26 is not a verified filesystem name.",
+    "Baseline Linux check runs the npm test test-runner command; a separate npm test invocation on Linux is not claimed.",
+    "Fault-injected IO tests and SIGKILL do not prove power-loss or hostile-directory safety."
+  ]
+}

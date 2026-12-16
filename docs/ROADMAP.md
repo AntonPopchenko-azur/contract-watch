@@ -40,7 +40,8 @@ Item 39 adds explicit offline field-significance rules with complete factual evi
 Item 40 adds passive offline Markdown/HTML exports of one saved snapshot on 2026-12-12.
 Item 41 adds reproducible bounded offline history performance measurements on 2026-12-12.
 Item 42 adds a finite deterministic protocol corpus with replay and bounded reduction on 2026-12-15.
-Items 43–45 have not started.
+Item 43 records actual macOS/Linux file and cancellation verification on 2026-12-16.
+Items 44–45 have not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -579,10 +580,29 @@ There is no worker-owned scheduler or automatic endless backlog.
   validation/byte limits and workflows remain unchanged; no dependencies,
   external endpoints, persistent fuzz service or item 43 behavior.
 
+- [x] **43 — Supported-platform verification.** Exercise real native macOS
+  arm64 file/cancellation behavior and verify existing Linux x64 Node 22/24 CI
+  logs against the unchanged focused sources. Record actual OS/Node versions,
+  commands, test counts, baseline SHA/job URLs, source/log fingerprints and
+  unknown filesystem metadata in PLATFORMS.md and its dated JSON evidence.
+  Reuse private/no-overwrite, hard-link, strict special-file, bounded-read/race,
+  history commit/recovery and real SIGINT/SIGTERM drain/ownership matrices.
+  Add two missing native cases: case-alias collision versus distinct-file
+  publication, and same-size edits through a hard-link alias preserved on
+  rollback with closed handles. Emit path-free runtime/statfs diagnostics in
+  the existing CI suite without workflow changes or platform substitution.
+  macOS Node 22.22.3: 772 focused tests, 4359 tests each in npm test/check,
+  demo and documented replays pass, with zero failures/skips. Linux baseline
+  Node 22.23.5/24.22.3: 4357 tests each and demo passed on 2026-12-15, logs
+  reviewed 2026-12-16; subsequent CI includes both native additions. Document
+  case/permission dependencies, legacy versus strict symlink policies, exact
+  completion points, unavailable diskutil identification and untested systems.
+  No unexpected product regression found or production code changed. Completed
+  2026-12-16. Syntax, local links and diff checks pass; existing schemas, CLI,
+  budgets, workflows and credentials remain unchanged. No item 44 behavior.
+
 ## Planned increments
 
-- [ ] **43 — Supported-platform verification.** Run file/cancellation behavior on
-  Linux and macOS, document filesystem differences and reproducible failures.
 - [ ] **44 — Packaging rehearsal.** Verify a local source archive includes the
   CLI, license and docs without snapshots/secrets; no npm publication.
 - [ ] **45 — Stable release review.** Recheck source specifications, user-facing
