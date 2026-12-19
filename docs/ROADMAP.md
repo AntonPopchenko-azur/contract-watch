@@ -41,7 +41,8 @@ Item 40 adds passive offline Markdown/HTML exports of one saved snapshot on 2026
 Item 41 adds reproducible bounded offline history performance measurements on 2026-12-12.
 Item 42 adds a finite deterministic protocol corpus with replay and bounded reduction on 2026-12-15.
 Item 43 records actual macOS/Linux file and cancellation verification on 2026-12-16.
-Items 44–45 have not started.
+Item 44 adds a bounded local source archive rehearsal on 2026-12-19.
+Item 45 has not started.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional
@@ -601,10 +602,30 @@ There is no worker-owned scheduler or automatic endless backlog.
   2026-12-16. Syntax, local links and diff checks pass; existing schemas, CLI,
   budgets, workflows and credentials remain unchanged. No item 44 behavior.
 
+- [x] **44 — Packaging rehearsal.** Add an explicit commit/tree-only local
+  source packer with a reviewed 200-path allowlist, fixed regular-file ustar
+  format, source/blob/SHA-256 manifest and exclusive private output directory.
+  Include CLI/full src, license, metadata/lock, docs, synthetic examples/fixtures
+  and the existing workflow source needed by documentation links; distinguish
+  these from excluded user captures/history, credentials, Git metadata, sibling
+  files and temporary outputs. Never scan the working tree for contents or read
+  excluded blobs; reject missing/unreviewed source, unsafe types/modes and byte/
+  count overflows. Keep private=true and dependency-free metadata. Nine packaging
+  tests verify independent native tar extraction, deterministic hashes/modes,
+  isolated sentinel exclusions, no-overwrite and safe partial-write failures.
+  A real pre-commit tree archive contains 200 source files plus its manifest;
+  independent inventory/hash checks, 187 delivered links and 190 CLI/src imports
+  pass. From a fresh unpacking, offline install, Node/direct help and demo exit
+  0, and all 4368 tests pass in check with preserved source bytes/modes/mtime.
+  Checkout npm test/check each pass 4368 tests, with no failures/skips; demo,
+  changed-JS syntax, diff and local links pass. Record the actual rehearsal tree,
+  archive/manifest hashes, commands, limits and distinction from final-commit
+  packaging in PACKAGING.md. Completed 2026-12-19. Archives/logs stay local;
+  no production changes, workflow edits, uploads, npm publication, tags or item
+  45 release work.
+
 ## Planned increments
 
-- [ ] **44 — Packaging rehearsal.** Verify a local source archive includes the
-  CLI, license and docs without snapshots/secrets; no npm publication.
 - [ ] **45 — Stable release review.** Recheck source specifications, user-facing
   limits, migration guarantees and full offline suite; publish only with the
   confirmed account and authorization, then report roadmap completion.

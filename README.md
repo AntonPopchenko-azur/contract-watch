@@ -1390,6 +1390,12 @@ See [protocol and snapshot format](docs/PROTOCOL.md) for the field contract and
 
 ## Development and publication
 
+For a local source archive, use the explicit Git commit/tree and reviewed file
+list in [packaging rehearsal](docs/PACKAGING.md). The archive includes the CLI,
+license, docs and intentional synthetic fixtures. User captures/history,
+credentials, working-tree edits and Git metadata are excluded. This does not
+publish a package or create a release.
+
 `npm test` runs Node's built-in test runner, temporary files, child CLI processes,
 and loopback-only fake HTTP servers. It never contacts a real chain and does not
 need credentials. Environments that block listening on `127.0.0.1` must grant
