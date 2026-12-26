@@ -42,7 +42,7 @@ Item 41 adds reproducible bounded offline history performance measurements on 20
 Item 42 adds a finite deterministic protocol corpus with replay and bounded reduction on 2026-12-15.
 Item 43 records actual macOS/Linux file and cancellation verification on 2026-12-16.
 Item 44 adds a bounded local source archive rehearsal on 2026-12-19.
-Item 45 has not started.
+Item 45 completes the final source release review on 2026-12-26.
 Adjust priorities using real user needs and protocol evidence.
 
 One coordinator dispatch selects one unfinished item. A completed functional

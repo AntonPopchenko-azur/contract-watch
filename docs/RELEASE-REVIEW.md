@@ -105,7 +105,7 @@ stdout-delivery guarantees. Detailed contracts linked below remain authoritative
 | --- | --- |
 | Snapshot / code | 512 KiB v1; 768 KiB v2–v4 including whitespace; 128 KiB each target/implementation blob; [protocol](PROTOCOL.md) |
 | RPC / beacon | 1 MiB ordinary body, 16 KiB headers; 100–60000 ms whole attempt (default 10000); beacon 4 KiB, 100000 gas, at most min(T,5000) ms; [protocol](PROTOCOL.md) |
-| Capture / retry / batch | 8 base reads, at most 13 with options before retries; 0–3 retries require positive opt-in and deadline 100–600000 ms; retry delay retains a worker; 1–32 selected targets, concurrency 1–8; 16 KiB config; [configuration](CONFIGURATION.md) |
+| Capture / retry / batch | 8 base reads, at most 13 with options before retries; 0–3 retries (default 0); a 100–600000 ms deadline is required only for retries > 0; a standalone deadline is allowed; retry delay retains a worker; 1–32 selected targets, concurrency 1–8; 16 KiB config; [configuration](CONFIGURATION.md) |
 | History / retention | 128 indexed observations, 512 names, 4 KiB index/header records; indexed/pending snapshots validated; stages type/size-checked; copy-based retention keeps baseline/original ordinals and explicit gaps; [history](HISTORY.md), [measured work bounds](HISTORY-PERFORMANCE.md) |
 | Watch / stability | 1–128 attempts, interval 100–60000 ms, duration 100–600000 ms, stability 1–16; [watch](WATCH.md), [stability](STABILITY.md) |
 | Revalidation | At most 128 linked headers / 134 requests, original history limits; [revalidation](REVALIDATION.md) |
