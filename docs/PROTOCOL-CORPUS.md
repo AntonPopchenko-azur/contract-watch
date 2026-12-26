@@ -103,7 +103,9 @@ root cleanup, closed descriptors, client close **before** RPC settlement cleanup
 safe export CLI failures, and malformed capture responses with no output/staged
 files. Valid controls and the existing suite keep legacy output/schema/exit
 compatibility. The older `readSnapshot` / default non-strict RPC paths are not
-silently redefined as strict JSON readers by this increment.
+silently redefined as strict JSON readers by this increment. The later
+[2026-12-26 release review](RELEASE-REVIEW.md) explicitly hardens readSnapshot
+and adds file/CLI regressions; the legacy default RPC decoder remains separate.
 
 ## Bounded reduction of mismatches
 

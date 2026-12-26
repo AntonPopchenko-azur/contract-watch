@@ -1,5 +1,11 @@
 # Protocol and snapshot formats
 
+Reviewed 2026-12-26: [final source review](RELEASE-REVIEW.md). Saved snapshot
+reads for inspect/diff/migrate now use the same fatal UTF-8, duplicate decoded-key
+and depth-6 parser as newer offline readers. Unknown fields remain rejected.
+Valid schemas/output, 512/768 KiB bounds and legacy source-symlink behavior remain.
+Default capture RPC decoding is a separate legacy contract, not this file parser.
+
 Added 2026-12-15, the development [deterministic protocol corpus](PROTOCOL-CORPUS.md)
 exercises real strict-parser, snapshot v1–v4 and selected RPC/ABI boundaries with
 explicit oracles and bounded replay/reduction. Existing protocol behavior is unchanged.

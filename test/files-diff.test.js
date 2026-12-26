@@ -129,3 +129,63 @@ test('reports empty, beacon, conflicting, admin-only and noncanonical slot evide
   value.code = '0x';
   assert.match(observation(value), /No code at this block/);
 });
+
+// Independent controls predate this regression; duplicate spellings are wire bytes,
+// not values passed through the production serializer/parser.
+const releaseControls = JSON.parse(await readFile(new URL('./fixtures/protocol-corpus/controls.json', import.meta.url), 'utf8'));
+function ambiguousSnapshots(value) {
+  const json = JSON.stringify(value);
+  return [
+    Buffer.from(json.replace('{', '{"source":"rpc",')),
+    Buffer.from(json.replace('{', '{"\\u0073ource":"rpc",')),
+    Buffer.from(json.replace('"number":', '"number":"0x0","number":')),
+    Buffer.from(json.replace('{', '{"code":[[[[[[[0]]]]]]],')),
+    Buffer.concat([Buffer.from('{"source":"'), Buffer.from([0xff]), Buffer.from('",'), Buffer.from(json.slice(1))]),
+    Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(json)])
+  ];
+}
+for (const version of [1, 2, 3, 4]) test(`release review: saved v${version} rejects ambiguous JSON/UTF-8 before validation`, async t => {
+  const dir = await temporaryDirectory(t), path = join(dir, 'input.json');
+  const value = releaseControls[`v${version}`];
+  for (const bytes of ambiguousSnapshots(value)) {
+    await writeFile(path, bytes, { mode: 0o600 });
+    const before = await stat(path);
+    await assert.rejects(readSnapshot(path), { code: 'SNAPSHOT' });
+    assert.deepEqual(await readFile(path), bytes);
+    const after = await stat(path);
+    for (const field of ['ino', 'size', 'mode', 'mtimeMs']) assert.equal(after[field], before[field]);
+  }
+  // Canonical valid data and the exact byte boundary still round-trip unchanged.
+  const limit = (version === 1 ? 512 : 768) * 1024;
+  const text = JSON.stringify(value);
+  await writeFile(path, text.padEnd(limit, ' '));
+  assert.deepEqual(await readSnapshot(path), value);
+  await writeFile(path, text.padEnd(limit + 1, ' '));
+  await assert.rejects(readSnapshot(path), { code: 'FILE_READ' });
+  await writeFile(path, '{'.padEnd(512 * 1024 + 1, ' '));
+  await assert.rejects(readSnapshot(path), { code: 'FILE_READ' });
+});
+
+test('release review: inspect/diff/migrate reject duplicate snapshots with no stdout or new files', async t => {
+  const { spawnSync } = await import('node:child_process');
+  const dir = await temporaryDirectory(t), input = join(dir, 'input.json'), output = join(dir, 'new.json');
+  for (const value of Object.values(releaseControls)) {
+    await writeFile(input, ambiguousSnapshots(value)[1], { mode: 0o600 });
+    const bytes = await readFile(input), before = await stat(input);
+    for (const args of [['inspect', input], ['diff', input, input, '--json'], ['migrate', input, '--to-version', '4', '--out', output]]) {
+      const result = spawnSync(process.execPath, ['bin/contract-watch.js', ...args], {
+        cwd: new URL('../', import.meta.url), encoding: 'utf8', timeout: 10000,
+        env: { ...process.env, CONTRACT_WATCH_RPC_URL: 'invalid-unused-sentinel' }
+      });
+      assert.equal(result.error, undefined);
+      assert.equal(result.status, 1);
+      assert.equal(result.stdout, '');
+      assert.match(result.stderr, /^Error \[SNAPSHOT\]: [^\n]+\n$/);
+      assert.ok(!result.stderr.includes(input));
+      assert.deepEqual(await readdir(dir), ['input.json']);
+    }
+    assert.deepEqual(await readFile(input), bytes);
+    const after = await stat(input);
+    for (const field of ['ino', 'size', 'mode', 'mtimeMs']) assert.equal(after[field], before[field]);
+  }
+});

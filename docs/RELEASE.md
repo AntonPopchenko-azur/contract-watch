@@ -1,4 +1,10 @@
-# 0.1.0 — baseline
+# Source release notes
+
+The [2026-12-26 final source review](RELEASE-REVIEW.md) records current contracts,
+limits and verification. The material below is historical: its 62 tests and
+initial tag authorization do not verify or authorize tagging the current source.
+
+# 0.1.0 — historical baseline
 
 Prepared on 2026-09-30. Source repository:
 [AntonPopchenko-azur/contract-watch](https://github.com/AntonPopchenko-azur/contract-watch).
@@ -61,7 +67,7 @@ the tested application versions are selected separately by the job matrix.
 See [workflow runs](https://github.com/AntonPopchenko-azur/contract-watch/actions/workflows/ci.yml)
 for commit-specific results. A configured workflow alone does not prove a pass.
 
-The authorized release procedure is to push the single CI/handoff commit, wait
+The initial 2026-09-30 authorized release procedure was to push the single CI/handoff commit, wait
 for both matrix jobs to succeed for that exact SHA, then create and push the
 annotated `v0.1.0` tag if absent. Its annotation records the commit, successful
 Node.js results, and immutable CI run URL. Existing tags are never replaced.

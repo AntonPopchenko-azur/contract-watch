@@ -624,8 +624,25 @@ There is no worker-owned scheduler or automatic endless backlog.
   no production changes, workflow edits, uploads, npm publication, tags or item
   45 release work.
 
-## Planned increments
+- [x] **45 — Stable release review.** Recheck primary EIP/ABI/JSON-RPC/JSON/HTTP
+  sources online on 2026-12-26 and map source contracts, migration guarantees,
+  raw/unavailable evidence, identities, budgets, exits and filesystem/cancellation
+  completion points to implementation and independent tests. Repair a reproduced
+  saved-file parser gap: inspect/diff/migrate now reject duplicate decoded keys,
+  malformed UTF-8 and excessive nesting through the existing strict parser.
+  Five regression tests fail before the fix; 350 focused tests, 9 packaging
+  regressions and both full checkout suites (4373 each) pass afterwards.
+  Independently inspect the explicit pre-commit archive and execute offline
+  install/help/direct-help/demo/full check (4373 passed) in a fresh unpacking;
+  retain exact source/hash evidence and distinguish it from final-commit checks.
+  Preserve the historical v0.1.0/62-test record; document current review and
+  limits in RELEASE-REVIEW.md and update the packaging allowlist. Completed
+  2026-12-26. Source commit/push only; final-SHA archive and Node 22/24 CI results
+  are recorded in the local handoff. No new tag, release page or npm publication.
 
-- [ ] **45 — Stable release review.** Recheck source specifications, user-facing
-  limits, migration guarantees and full offline suite; publish only with the
-  confirmed account and authorization, then report roadmap completion.
+## Roadmap complete
+
+All 45 planned increments are complete as of 2026-12-26. There is no automatic
+next increment or worker-owned scheduler. Completion does not certify real-chain
+interoperability, contract safety, Windows or untested filesystems. The coordinator
+owns schedule shutdown; this worker stops after the final authorized handoff.

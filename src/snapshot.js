@@ -8,6 +8,7 @@ import { createRpc } from './rpc.js';
 import { resolveBeacon, decodeBeaconResult } from './beacon.js';
 import { captureImplementation, implementationSelection } from './implementation.js';
 import { capturePolicy } from './capture-policy.js';
+import { parseStrictJson } from './strict-json.js';
 
 // https://eips.ethereum.org/EIPS/eip-1967
 export const SLOTS = Object.freeze({
@@ -207,7 +208,7 @@ function validateImplementation(snapshot) {
 
 export async function readSnapshot(path) {
   let file;
-  let text;
+  let bytes;
   let size = 0;
   try {
     // Nonblocking open prevents special files such as FIFOs from hanging the CLI.
@@ -221,11 +222,11 @@ export async function readSnapshot(path) {
       size += bytesRead;
     }
     if (size > MAX_SNAPSHOT_V4_BYTES) fail('FILE_READ');
-    text = buffer.subarray(0, size).toString('utf8');
+    bytes = buffer.subarray(0, size);
   } catch { fail('FILE_READ'); }
   finally { await file?.close().catch(() => {}); }
   let parsed;
-  try { parsed = JSON.parse(text); } catch { fail(size > MAX_SNAPSHOT_BYTES ? 'FILE_READ' : 'SNAPSHOT'); }
+  parsed = parseStrictJson(bytes, size > MAX_SNAPSHOT_BYTES ? 'FILE_READ' : 'SNAPSHOT');
   if (size > fileLimit(parsed?.schemaVersion)) fail('FILE_READ');
   return validateSnapshot(parsed);
 }

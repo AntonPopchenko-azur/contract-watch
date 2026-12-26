@@ -67,21 +67,21 @@ authorship. Compare the source ID with the intended repository revision.
 ## Delivered contents and exclusions
 
 [`packaging/files.json`](../packaging/files.json) is an exact reviewed list of
-**200 paths**, read from the selected Git tree. No glob or workspace traversal
+**201 paths**, read from the selected Git tree. No glob or workspace traversal
 chooses archive contents. The current groups are:
 
 | Group | Files |
 | --- | ---: |
 | LICENSE, README, package metadata and lock | 4 |
 | CLI / complete src | 1 / 41 |
-| Documentation, including two checked-in dated evidence JSON documents | 25 |
+| Documentation, including two checked-in dated evidence JSON documents | 26 |
 | Synthetic examples | 6 |
 | Tests, helpers and intentionally synthetic fixtures | 113 |
 | Benchmark / corpus development sources | 3 / 4 |
 | Packaging script and exact file list | 2 |
 | Existing CI workflow source, retained for local documentation links | 1 |
 
-The archive therefore has **201 regular-file records**, including its manifest.
+The archive therefore has **202 regular-file records**, including its manifest.
 The workflow is source material only; packaging does not edit or execute it.
 The dated evidence JSON documents are reviewed documentation linked by the
 guides, not temporary benchmark output. Fixtures may intentionally carry an

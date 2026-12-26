@@ -8,6 +8,11 @@ or follow the single source. Duplicate, valued-as-equals, missing or unknown
 options are `USAGE`; capture/diff flags are not accepted. Prefix a source name
 beginning with `-` with `./`.
 
+Source JSON is now parsed with fatal UTF-8 decoding, no BOM, unique decoded
+object keys and at most six nesting levels (reviewed 2026-12-26). Ambiguous
+duplicate-key snapshots accepted by the old reader are rejected before writing.
+Valid v1–v4 schema and migration semantics remain unchanged.
+
 ## Data preservation
 
 Snapshot v3 keeps the v2 field set and adds exactly

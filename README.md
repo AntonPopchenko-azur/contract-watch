@@ -3,7 +3,9 @@
 A small, read-only Node.js CLI for taking EVM contract snapshots and comparing
 code, EIP-1967 storage words, and optional saved implementation observations.
 
-**Version 0.1.0 baseline.**
+**Version 0.1.0 baseline; current source review dated 2026-12-26.**
+See the [final review, verified contracts and current evidence](docs/RELEASE-REVIEW.md).
+The historical tag and its 62 tests do not describe the current source suite.
 Source repository: [AntonPopchenko-azur/contract-watch](https://github.com/AntonPopchenko-azur/contract-watch).
 There are no runtime or development dependencies. Node.js 22+ is required.
 The package is deliberately `private` to prevent accidental npm publication.
@@ -56,7 +58,8 @@ not an independent verification of its contents. The command ignores
 `CONTRACT_WATCH_RPC_URL` and does not write or modify the input file.
 
 Success exits **0**, with the report on stdout and empty stderr. Invalid JSON,
-unsupported versions, unknown/missing fields, unreadable/non-regular files, and
+invalid UTF-8, duplicate decoded keys, nesting beyond 6 levels, unsupported
+versions, unknown/missing fields, unreadable/non-regular files, and
 files over their version's limit (512 KiB for v1, 768 KiB for v2/v3/v4) fail with exit
 **1**, empty stdout and a fixed safe stderr message. No automatic migration or permissive
 parsing is performed. Snapshot/diff options
@@ -1386,7 +1389,7 @@ signing or transaction submission are exposed.
   Finality can change after capture, and chains may reuse chain IDs.
 
 See [protocol and snapshot format](docs/PROTOCOL.md) for the field contract and
-[roadmap](docs/ROADMAP.md) for deliberately deferred features.
+[roadmap](docs/ROADMAP.md) for the finite development record.
 
 ## Development and publication
 
